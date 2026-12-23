@@ -515,8 +515,8 @@
                     "sourceTag": "v4.9.0-swift",
                     "sourceURL": "https://github.com/uclort/Mori/releases/tag/v4.9.0-swift",
                     "translatedDescription": "",
-                    "translationChecked": false,
-                    "translationMode": ""
+                    "translationChecked": true,
+                    "translationMode": "skip"
                 }
             ],
             "defaultDeveloper": "uclort",
