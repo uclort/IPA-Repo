@@ -454,6 +454,7 @@ def build_apps_json(
             formatted_versions.append(v_obj)
 
         latest = formatted_versions[0]
+        top_description = latest["localizedDescription"] or description
 
         app_entry: dict[str, Any] = {
             "name": app_name,
@@ -461,7 +462,7 @@ def build_apps_json(
             "bundleID": bundle_id,
             "developerName": developer,
             "subtitle": subtitle,
-            "localizedDescription": description,
+            "localizedDescription": top_description,
             "iconURL": icon_url,
             "version": latest["version"],
             "versionDate": latest["date"],
