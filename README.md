@@ -49,7 +49,7 @@
 | `subtitle` | 否 | 简短介绍，留空默认使用上游仓库 description |
 | `description` | 否 | 详细介绍，留空默认使用上游仓库 description |
 | `asset_pattern` | 否 | 匹配 IPA 产物的正则表达式，默认 `\\.ipa$` |
-| `include_prerelease` | 否 | 是否包含 Pre-release，默认 `true`；抓取的 Pre-release 会在本仓库 Release 标题与更新说明中自动添加 `[Pre-release]` 标识并标记为预发布版 |
+| `include_prerelease` | 否 | 是否包含 Pre-release，默认 `true`；抓取的 Pre-release 会在本仓库 Release 标题中标注 `[Pre-release]`，并在 `apps.json` 的 `version` 字段中标注 `(Pre-release)` |
 | `max_versions` | 否 | 单个应用在 `apps.json` 中保留的最大历史版本数，默认 `10`，`0` 表示全部保留 |
 | `icon_url` | 否 | 手动指定图标链接；留空则自动提取 IPA 图标至 `icons/<bundleId>.png` |
 | `tint_color` | 否 | 主题强调色（十六进制，如 `#007AFF`） |

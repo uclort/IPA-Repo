@@ -296,8 +296,6 @@ def process_subscription(
             release.get("body"),
             fallback=f"{release_title_upstream} ({src_repo}@{tag})",
         )
-        if is_prerelease and not release_notes.startswith("[Pre-release]"):
-            release_notes = f"[Pre-release]\n{release_notes}"
         release_date = (
             release.get("published_at")
             or release.get("created_at")
@@ -488,8 +486,14 @@ def build_apps_json(
 
         formatted_versions: list[dict[str, Any]] = []
         for v in display_versions:
+            raw_ver = str(v["version"])
+            display_ver = (
+                f"{raw_ver} (Pre-release)"
+                if v.get("prerelease") and "pre-release" not in raw_ver.lower()
+                else raw_ver
+            )
             v_obj: dict[str, Any] = {
-                "version": v["version"],
+                "version": display_ver,
                 "date": v["date"],
                 "localizedDescription": v.get("localizedDescription") or "",
                 "downloadURL": v["downloadURL"],
