@@ -49,6 +49,7 @@
 | `subtitle` | 否 | 简短介绍，留空默认使用上游仓库 description |
 | `description` | 否 | 详细介绍，留空默认使用上游仓库 description |
 | `asset_pattern` | 否 | 匹配 IPA 产物的正则表达式，默认 `\\.ipa$` |
+| `version_strip_regex` | 否 | 可选正则，用于从上游 tag 提取版本号时剥离特定后缀（如 `"-swift$"` 将 `v4.9.0-swift` 提取为 `4.9.0`） |
 | `include_prerelease` | 否 | 是否包含 Pre-release，默认 `true`；抓取的 Pre-release 会在本仓库 Release 标题中标注 `[Pre-release]`，并在 `apps.json` 的 `version` 字段中标注 `(Pre-release)` |
 | `auto_translate` | 否 | 是否自动为非简体中文更新说明拼接简体中文，默认 `true`（已含简体中文的说明自动跳过） |
 | `max_versions` | 否 | 单个应用在 `apps.json` 中保留的最大历史版本数，默认 `10`，`0` 表示全部保留 |

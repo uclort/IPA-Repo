@@ -53,16 +53,17 @@
         },
         {
             "repo": "uclort/Mori",
-            "name": "Mori",
+            "name": "Mori-Swift",
             "developer": "uclort",
             "subtitle": "iOS 媒体下载工具",
             "description": "",
             "asset_pattern": "\\.ipa$",
+            "version_strip_regex": "-swift$",
             "include_prerelease": true,
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#34C759",
-            "last_tag": "v4.9.0-swift"
+            "last_tag": ""
         }
     ]
 }

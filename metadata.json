@@ -550,32 +550,6 @@
             "defaultDeveloper": "twobirdsfly",
             "defaultDescription": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
             "iconFile": "icons/com.hentaipark.hentaiPark.png"
-        },
-        "uclort/mori": {
-            "repo": "uclort/Mori",
-            "versions": [
-                {
-                    "version": "4.9.0-swift",
-                    "buildVersion": "49000",
-                    "date": "2026-12-23T05:41:01Z",
-                    "localizedDescription": "### 更新内容\n\n- **同步上游 Core v22**：同步上游 `coflyn/Mori` v4.9.0 与 Scraper Core v22，统一 `resolveUrl` / `needsResolving` 链接解析、支持 Facebook 1080p（`snapsave_render:`）、修复 YouTube Server 2、支持 TikTok 实况照片、支持 Reddit 直链嵌入（最高 1080p 及图集）以及 Apple Music / TeraBox 补零曲目编号。\n- **直连代理链接支持**：新增支持 `fxtwitter`、`vxtwitter`、`fixupx`、`fixvx`、`kkinstagram`、`spoti.fi` 与 `fb.com`。\n- **原生引擎精简**：将 `EngineHost.js` 中的间接链接解析直接委托给共享解析包，并按单次请求传递服务器选项。\n- **版本与发布规范对齐**：App 版本号与上游对齐（`4.9.0`）；Release 发布包统一命名为 `Mori-Swift`（安装后的 App 名称仍保持 `Mori`）。\n- **中英双语文档**：基于 `custom/features` 更新 `README.md`（默认简体中文）与 `README.en.md`（英文），并将仓库默认分支切换为 `custom/features`。\n\n---\n\n### What's Changed\n\n- **Upstream Core v22**: Synced with upstream `coflyn/Mori` v4.9.0 & Scraper Core v22 — unified `resolveUrl` / `needsResolving` link resolver, Facebook 1080p (`snapsave_render:`), YouTube Server 2 fix, TikTok live photos, Reddit direct embed (up to 1080p & galleries), and Apple Music / TeraBox padded track numbers.\n- **Direct Proxy Links**: Support for `fxtwitter`, `vxtwitter`, `fixupx`, `fixvx`, `kkinstagram`, `spoti.fi`, and `fb.com`.\n- **Native Engine Cleanup**: Delegated indirect link resolution in `EngineHost.js` directly to the shared scraper bundle and passed server choice per request.\n- **Version & Release Alignment**: Aligned app version with upstream (`4.9.0`); renamed Release packaging to `Mori-Swift` (installed app remains `Mori`).\n- **Bilingual Documentation**: Updated `README.md` (default Simplified Chinese) & `README.en.md` (English) for `custom/features`, and switched repository default branch to `custom/features`.",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Mori_4.9.0-swift/Mori_4.9.0-swift.ipa",
-                    "size": 1302310,
-                    "minOSVersion": "16.0",
-                    "releaseTag": "Mori_4.9.0-swift",
-                    "sourceTag": "v4.9.0-swift",
-                    "sourceURL": "https://github.com/uclort/Mori/releases/tag/v4.9.0-swift",
-                    "translatedDescription": "",
-                    "translationChecked": true,
-                    "translationMode": "skip",
-                    "translationEngine": ""
-                }
-            ],
-            "defaultDeveloper": "uclort",
-            "defaultDescription": "Client-side media downloader App and CLI built with Capacitor and Node.js.",
-            "bundleIdentifier": "com.mori.downloader",
-            "ipaDisplayName": "Mori",
-            "iconFile": "icons/com.mori.downloader.png"
         }
     }
 }
