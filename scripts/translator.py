@@ -249,11 +249,11 @@ def translate_to_zh_cn(text: str) -> tuple[str, Optional[str]]:
 
 
 def combine_with_translation(original: str, translated: Optional[str]) -> str:
-    """Append Simplified Chinese translation below the original release notes."""
+    """Place Simplified Chinese first, followed by a symmetric divider and the original text."""
     orig = (original or "").strip()
     trans = (translated or "").strip()
     if not trans or trans == orig:
         return orig
     if TRANSLATION_MARKER in orig:
         return orig
-    return f"{orig}\n\n---\n{TRANSLATION_MARKER}\n{trans}"
+    return f"{TRANSLATION_MARKER}\n{trans}\n\n---\n\n原文：\n{orig}"
