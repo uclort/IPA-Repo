@@ -79,7 +79,7 @@ class GitHubClient:
         self,
         repo: str,
         asset_pattern: str,
-        include_prerelease: bool = False,
+        include_prerelease: bool = True,
         limit: int = DEFAULT_MAX_VERSIONS,
         max_pages: int = 5,
     ) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -150,7 +150,14 @@ class GitHubClient:
         resp.raise_for_status()
         return resp.json()
 
-    def create_release(self, repo: str, tag: str, name: str, body: str) -> dict[str, Any]:
+    def create_release(
+        self,
+        repo: str,
+        tag: str,
+        name: str,
+        body: str,
+        prerelease: bool = False,
+    ) -> dict[str, Any]:
         resp = self.session.post(
             f"{GITHUB_API}/repos/{repo}/releases",
             json={
@@ -158,7 +165,7 @@ class GitHubClient:
                 "name": name,
                 "body": body,
                 "draft": False,
-                "prerelease": False,
+                "prerelease": prerelease,
             },
             timeout=30,
         )
@@ -232,7 +239,7 @@ def process_subscription(
     src_repo = sub["repo"]
     print(f"==> Checking subscription: {src_repo}")
 
-    include_pre = bool(sub.get("include_prerelease", False))
+    include_pre = bool(sub.get("include_prerelease", True))
     pattern = sub.get("asset_pattern") or r"\.ipa$"
     max_versions = sub.get("max_versions", DEFAULT_MAX_VERSIONS)
     sync_limit = max_versions if isinstance(max_versions, int) and max_versions > 0 else DEFAULT_MAX_VERSIONS
@@ -281,6 +288,7 @@ def process_subscription(
             continue
 
         version = sanitize_version(tag)
+        is_prerelease = bool(release.get("prerelease", False))
         release_tag = sanitize_ref(f"{slug}_{version}")
         asset_name = f"{release_tag}.ipa"
         release_title_upstream = (release.get("name") or tag).strip()
@@ -288,6 +296,8 @@ def process_subscription(
             release.get("body"),
             fallback=f"{release_title_upstream} ({src_repo}@{tag})",
         )
+        if is_prerelease and not release_notes.startswith("[Pre-release]"):
+            release_notes = f"[Pre-release]\n{release_notes}"
         release_date = (
             release.get("published_at")
             or release.get("created_at")
@@ -336,6 +346,11 @@ def process_subscription(
                 continue
 
             # Publish release in target repo (reuse if already created)
+            target_release_name = (
+                f"{app_display_name} {version} [Pre-release]"
+                if is_prerelease
+                else f"{app_display_name} {version}"
+            )
             target_release = gh.get_release_by_tag(target_repo, release_tag)
             if target_release is None:
                 release_body = (
@@ -343,12 +358,13 @@ def process_subscription(
                     f"---\n"
                     f"自动同步自 [{src_repo} ({tag})]({upstream_url})"
                 )
-                print(f"    [{tag}] Creating release '{release_tag}' ({app_display_name} {version})...")
+                print(f"    [{tag}] Creating release '{release_tag}' ({target_release_name})...")
                 target_release = gh.create_release(
                     target_repo,
                     tag=release_tag,
-                    name=f"{app_display_name} {version}",
+                    name=target_release_name,
                     body=release_body,
+                    prerelease=is_prerelease,
                 )
 
             existing_asset = next(
@@ -383,6 +399,7 @@ def process_subscription(
             "downloadURL": download_url,
             "size": asset_size,
             "minOSVersion": ipa_info.min_os_version,
+            "prerelease": is_prerelease,
             "releaseTag": release_tag,
             "sourceTag": tag,
             "sourceURL": upstream_url,
