@@ -33,29 +33,6 @@ INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 TRANSLATION_MARKER = "### 更新内容"
-CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
-LANG_CODE_TO_ZH = {
-    "en": "英文",
-    "ja": "日文",
-    "ko": "韩文",
-    "fr": "法文",
-    "de": "德文",
-    "es": "西班牙文",
-    "pt": "葡萄牙文",
-    "ru": "俄文",
-    "it": "意大利文",
-    "nl": "荷兰文",
-    "pl": "波兰文",
-    "tr": "土耳其文",
-    "vi": "越南文",
-    "th": "泰文",
-    "id": "印尼文",
-    "ar": "阿拉伯文",
-    "uk": "乌克兰文",
-    "zh-tw": "繁体中文",
-    "zh-hk": "繁体中文",
-    "zh-hant": "繁体中文",
-}
 WHATS_CHANGED_HEADING_RE = re.compile(
     r"^\s*#{1,4}\s*(?:what'?s\s+changed|changes|changelog|release\s+notes)\b",
     re.IGNORECASE,
@@ -190,37 +167,8 @@ def _split_chunks(text: str, max_chars: int = 1600) -> list[str]:
     return chunks
 
 
-def infer_source_lang_zh(text: str, mode: Optional[str] = None, lang_code: Optional[str] = None) -> str:
-    """Resolve human-readable Chinese language name for the source text."""
-    if mode == "traditional":
-        return "繁体中文"
-    if lang_code:
-        code = lang_code.strip().lower()
-        if code in LANG_CODE_TO_ZH:
-            return LANG_CODE_TO_ZH[code]
-        base = code.split("-")[0]
-        if base in LANG_CODE_TO_ZH:
-            return LANG_CODE_TO_ZH[base]
-
-    prose = _strip_non_prose(text)
-    if len(KANA_RE.findall(prose)) >= 5:
-        return "日文"
-    if len(HANGUL_RE.findall(prose)) >= 5:
-        return "韩文"
-    if len(CYRILLIC_RE.findall(prose)) >= 5:
-        return "俄文"
-    if _is_predominantly_cjk(prose):
-        return "繁体中文"
-    if len(LATIN_RE.findall(prose)) >= 10:
-        return "英文"
-    return "原文"
-
-
-def _translate_google_free(chunk: str, timeout: int = 15) -> tuple[Optional[str], Optional[str]]:
-    """Translate a text chunk to zh-CN via Google Translate's keyless public endpoint.
-
-    Returns (translated_text, detected_lang_code).
-    """
+def _translate_google_free(chunk: str, timeout: int = 15) -> Optional[str]:
+    """Translate a text chunk to zh-CN via Google Translate's keyless public endpoint."""
     resp = requests.get(
         "https://translate.googleapis.com/translate_a/single",
         params={
@@ -236,11 +184,10 @@ def _translate_google_free(chunk: str, timeout: int = 15) -> tuple[Optional[str]
     resp.raise_for_status()
     payload = resp.json()
     if not isinstance(payload, list) or not payload or not isinstance(payload[0], list):
-        return None, None
+        return None
     parts = [seg[0] for seg in payload[0] if isinstance(seg, list) and seg and seg[0]]
     result = "".join(parts).strip()
-    detected_lang = payload[2] if len(payload) > 2 and isinstance(payload[2], str) else None
-    return (result or None), detected_lang
+    return result or None
 
 
 def _translate_mymemory_free(chunk: str, timeout: int = 15) -> Optional[str]:
@@ -266,9 +213,10 @@ def _translate_mymemory_free(chunk: str, timeout: int = 15) -> Optional[str]:
 
 
 def translate_to_zh_cn(text: str) -> tuple[str, Optional[str], str]:
-    """Detect language and return (mode, simplified_chinese_text_or_None, source_lang_zh).
+    """Detect language and return (mode, simplified_chinese_text_or_None, engine_name).
 
     mode is one of: 'skip', 'traditional', 'foreign', 'failed'.
+    engine_name is one of: 'OpenCC', 'Google', 'MyMemory', ''.
     """
     mode = classify_text(text)
     if mode == "skip":
@@ -280,40 +228,45 @@ def translate_to_zh_cn(text: str) -> tuple[str, Optional[str], str]:
         converted = _T2S_CONVERTER.convert(text).strip()
         if not converted or converted == text.strip():
             return "skip", None, ""
-        return "traditional", converted, "繁体中文"
+        return "traditional", converted, "OpenCC"
 
     # Foreign language -> Simplified Chinese
     protected, placeholders = _protect_tokens(text)
     chunks = _split_chunks(protected, max_chars=1600)
     translated_chunks: list[str] = []
-    detected_code: Optional[str] = None
+    engines_used: list[str] = []
 
     for chunk in chunks:
         if not chunk.strip():
             translated_chunks.append(chunk)
             continue
         translated = None
+        engine = ""
         try:
-            translated, code = _translate_google_free(chunk)
-            if code and not detected_code:
-                detected_code = code
+            translated = _translate_google_free(chunk)
+            if translated:
+                engine = "Google"
         except Exception:
             translated = None
         if translated is None:
             try:
                 translated = _translate_mymemory_free(chunk)
+                if translated:
+                    engine = "MyMemory"
             except Exception:
                 translated = None
         if translated is None:
             return "failed", None, ""
+        if engine and engine not in engines_used:
+            engines_used.append(engine)
         translated_chunks.append(translated)
 
     merged = "\n".join(translated_chunks)
     restored = _restore_tokens(merged, placeholders)
     if not restored or restored == text.strip():
         return "skip", None, ""
-    source_lang_zh = infer_source_lang_zh(text, mode="foreign", lang_code=detected_code)
-    return "foreign", restored, source_lang_zh
+    engine_name = "/".join(engines_used) if engines_used else "Google"
+    return "foreign", restored, engine_name
 
 
 def _is_predominantly_cjk(text: str) -> bool:
@@ -323,16 +276,27 @@ def _is_predominantly_cjk(text: str) -> bool:
     return cjk > 0 and cjk >= latin
 
 
+def _format_engine_note(engine: Optional[str], mode: Optional[str] = None) -> str:
+    eng = (engine or "").strip()
+    if not eng:
+        eng = "OpenCC" if mode == "traditional" else ""
+    if eng == "OpenCC":
+        return "OpenCC 繁转简，仅供参考"
+    if eng:
+        return f"{eng} 翻译，仅供参考"
+    return "机器翻译，仅供参考"
+
+
 def combine_with_translation(
     original: str,
     translated: Optional[str],
     mode: Optional[str] = None,
-    source_lang: Optional[str] = None,
+    engine: Optional[str] = None,
 ) -> str:
     """Format bilingual release notes with Simplified Chinese first and symmetric `---` divider.
 
-    Follows Mori's release notes style, adding a clear disclaimer when translated:
-    - Chinese section: `### 更新内容（翻译自{source_lang}，仅供参考）`
+    Follows Mori's release notes style, adding a concise engine notice when translated:
+    - Chinese section: `### 更新内容（Google 翻译，仅供参考）` / `### 更新内容（OpenCC 繁转简，仅供参考）`
     - Symmetric divider: `\\n\\n---\\n\\n`
     - Original section: `### What's Changed` for English/foreign notes (avoiding duplicate
       headings if already present), or `### 原文` for Traditional Chinese notes.
@@ -346,8 +310,8 @@ def combine_with_translation(
 
     # Strip redundant leading translated heading if the original began with "What's Changed"
     trans_body = REDUNDANT_ZH_HEADING_RE.sub("", trans).strip()
-    lang_label = (source_lang or "").strip() or infer_source_lang_zh(orig, mode=mode)
-    zh_section = f"{TRANSLATION_MARKER}（翻译自{lang_label}，仅供参考）\n\n{trans_body}"
+    note = _format_engine_note(engine, mode=mode)
+    zh_section = f"{TRANSLATION_MARKER}（{note}）\n\n{trans_body}"
 
     is_trad_or_cjk = mode == "traditional" or _is_predominantly_cjk(orig)
     if WHATS_CHANGED_HEADING_RE.match(orig):

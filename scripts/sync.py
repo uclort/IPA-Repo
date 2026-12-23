@@ -247,7 +247,7 @@ def ensure_version_translation(
         version_entry["translationChecked"] = True
         return True
 
-    mode, translated, source_lang = translate_to_zh_cn(orig)
+    mode, translated, engine = translate_to_zh_cn(orig)
     prefix = f"    [{label}] " if label else "    "
     if mode == "failed":
         print(f"{prefix}Translation temporarily unavailable, keeping original text for now.")
@@ -255,10 +255,10 @@ def ensure_version_translation(
 
     version_entry["translatedDescription"] = translated or ""
     version_entry["translationMode"] = mode
-    version_entry["translationSourceLang"] = source_lang
+    version_entry["translationEngine"] = engine
     version_entry["translationChecked"] = True
     if translated:
-        print(f"{prefix}Translated release notes ({mode}/{source_lang} -> zh-CN, {len(translated)} chars).")
+        print(f"{prefix}Translated release notes ({engine}/{mode} -> zh-CN, {len(translated)} chars).")
     else:
         print(f"{prefix}Release notes already contain Simplified Chinese or skipped.")
     return True
@@ -338,7 +338,7 @@ def process_subscription(
             release_notes,
             tmp_trans_holder.get("translatedDescription"),
             mode=tmp_trans_holder.get("translationMode"),
-            source_lang=tmp_trans_holder.get("translationSourceLang"),
+            engine=tmp_trans_holder.get("translationEngine"),
         )
         release_date = (
             release.get("published_at")
@@ -440,7 +440,7 @@ def process_subscription(
             "localizedDescription": release_notes,
             "translatedDescription": tmp_trans_holder.get("translatedDescription", ""),
             "translationMode": tmp_trans_holder.get("translationMode", ""),
-            "translationSourceLang": tmp_trans_holder.get("translationSourceLang", ""),
+            "translationEngine": tmp_trans_holder.get("translationEngine", ""),
             "translationChecked": bool(tmp_trans_holder.get("translationChecked", False)),
             "downloadURL": download_url,
             "size": asset_size,
@@ -552,7 +552,7 @@ def build_apps_json(
                     v.get("localizedDescription") or "",
                     v.get("translatedDescription"),
                     mode=v.get("translationMode"),
-                    source_lang=v.get("translationSourceLang"),
+                    engine=v.get("translationEngine"),
                 )
                 if auto_translate
                 else (v.get("localizedDescription") or "")

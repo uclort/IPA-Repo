@@ -14,7 +14,7 @@
 
 - **每 6 小时自动巡检 & 新增即抓**：GitHub Actions 通过 `0 */6 * * *` 定时检查 `subscriptions.json` 中的上游仓库；每次向 `subscriptions.json` 新增订阅源并推送后，也会立即触发自动抓取该订阅源最近最多 `max_versions`（默认 10）个包含 `.ipa` 的历史 Release。
 - **跳过无 IPA 的 Release**：若上游最新 Release 不含 `.ipa` 产物（如仅发布 Android/桌面端或产物尚未上传完成），脚本会自动向前查找最近一条包含 `.ipa` 的 Release，不会误跳过。
-- **自动搬运 IPA 与更新说明（支持免费简体中文翻译）**：自动抓取并发布到本仓库 Releases，保留上游完整更新说明、发布时间、文件大小与最低 iOS 版本（`minOSVersion`）；若更新说明为繁体中文（纯离线 OpenCC 繁转简）或外文（免费免 Key 翻译），会自动按统一双语规范（`### 更新内容（翻译自xxx，仅供参考）` 在前、`---` 上下空行、`### What's Changed` / `### 原文` 在后）拼接，已包含简体中文的中英双语说明（如 HentaiPark、Mori）则自动跳过，且结果缓存在 `metadata.json` 中避免重复翻译。
+- **自动搬运 IPA 与更新说明（支持免费简体中文翻译）**：自动抓取并发布到本仓库 Releases，保留上游完整更新说明、发布时间、文件大小与最低 iOS 版本（`minOSVersion`）；若更新说明为繁体中文（纯离线 OpenCC 繁转简）或外文（免费免 Key 翻译），会自动按统一双语规范（`### 更新内容（Google 翻译，仅供参考）` / `### 更新内容（OpenCC 繁转简，仅供参考）` 在前、`---` 上下空行、`### What's Changed` / `### 原文` 在后）拼接，已包含简体中文的中英双语说明（如 HentaiPark、Mori）则自动跳过，且结果缓存在 `metadata.json` 中避免重复翻译。
 - **支持自定义软件名称**：每个订阅项均可独立配置 `name`、`developer`、`subtitle`、`description`、`icon_url`、`tint_color` 等展示信息；修改 `subscriptions.json` 推送后自动触发重生成。
 - **自动提取高清图标并转标准 PNG**：参考并升级了从 IPA 内提取图标的方案，自动解析 `Payload/*.app/Info.plist` 选取最高分辨率主图标，内置 **Apple CgBI → 标准 RGBA PNG** 解码转换（解决部分 IPA 图标在网页或签名工具中无法正常显示的问题），并在缺失时自动回退至 iTunes API / 仓库头像。
 - **自动清理失效版本**：如果手动删除了本仓库的某个 Release，下次同步会自动从 `apps.json` 移除对应历史版本。

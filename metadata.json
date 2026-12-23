@@ -17,7 +17,7 @@
                     "translatedDescription": "1. 图片线路切换与加载失败提示：网络设置新增「图片线路」切换选项（支持国际 CDN）\n2. 影评分享卡片支持使用原标题\n3. 「最近浏览」、「想看／看过」、收藏的演员／片商／系列／导演／番号、关注标签、离线下载全面支持多选与批量删除\n4. 影片详情页磁力列表新增「全部／磁力／ED2K」类型筛选与排序菜单（记住排序偏好）\n5. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 },
                 {
                     "version": "1.9.44",
@@ -33,7 +33,7 @@
                     "translatedDescription": "1. 影片分享卡片：影片详情页右上选单可生成影片卡片，多款模板可选，一键保存到相册\n2. 短评卡片：各短评列表都能把短评生成卡片保存分享\n3. 清单详情页支援「批量移除」影片\n4. 近期浏览支援多选移除\n5. 磁链列表新增排序（日期、文件大小、文件数），会记住上次的选择\n6. 找磁链结果选单新增「使用Pikpak打开」\n7. 影片标题后的「[翻译]」回来了，可在「我的」设定里选择 Bing、Google 或百度翻译；长按标题可整段选取\n8. 启动公告可选「30 天内不再提醒」，首页新增「公告」按钮，更新提示中也能查看公告取得最新网址\n9. 关于页显示其他可用网址\n10. 看短评分页内容优化\n11. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 },
                 {
                     "version": "1.9.43",
@@ -49,7 +49,7 @@
                     "translatedDescription": "- 影片封面增加破解可播放标签\n- 「最新」页在「全部」和「有码」分类下，筛选列新增「LTX磁链」和「LTX可播放」\n- 类别筛选新增「可播放(破解)」\n- 修正 1.9.42 长按输入框时整个画面变空白、没办法贴上的问题。\n- 修正部分旧机型影片离线下载后合并失败、或合并后声音中断的问题（Android）。\n- 修正部分 Android 10 机型（如 Redmi 联发科机种）影片完全无法播放的问题。\n- 修正 iPhone 横向全萤幕播放时，底部控制列离边缘太远、进度条下方露出一条没变暗的画面的问题。\n- 其他优化和修正。\n\n⚠️ Android 版系统要求： Android 12+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装。",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 },
                 {
                     "version": "1.9.42",
@@ -65,7 +65,7 @@
                     "translatedDescription": "- 支持 Android 10 和 11\n- 「看短评」页恢复「上周热评」「上月热评」\n- 优化界面表现\n- 修复部分片源离线下载合并失败的问题。\n- 修复Android 指纹解锁问题。\n\n⚠️ Android 版系统要求 Android 10+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 },
                 {
                     "version": "1.9.41",
@@ -81,7 +81,7 @@
                     "translatedDescription": "- 修正离线下载闪退问题\n- 离线影片支援系统分享\n- 汇出的影片档名改为「番号_下载完成日期」，方便辨认与整理\n\n⚠️ Android 版系统要求 Android 12+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 },
                 {
                     "version": "1.9.40",
@@ -97,7 +97,7 @@
                     "translatedDescription": "1.9.40 正式版更新内容：\n\n- 修正部分华为麒麟机型无法播放影片的问题\n- 增加平板支援横向使用\n- 增加字号大小设定，可跟随系统或手动选择五种大小\n- 增加「APP切换列表画面模糊」设定开关\n- 修复拖动进度后播放器卡住或从头播放的问题\n- 修复iOS Face ID 被要求2次的问题\n- 其他优化和问题修复\n\n⚠️ Android 版系统要求 Android 12+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 },
                 {
                     "version": "1.9.39",
@@ -113,7 +113,7 @@
                     "translatedDescription": "1.9.39 正式版更新内容：\n\n- 通知：在「我的」里查看站内通知，有新消息时会显示小红点\n- 我的回馈：可以查看自己提交过的回馈，和客服来回对话，回复里也能附图片\n- 高级搜索：可以按类别、日期、评分、演员、片商、类别标签等条件组合搜索\n- 手气不错：首页新增入口，随机推荐影片，可以一键换一组\n- 改版「看短评」板块\n- 平板介面初步适配\n- Android 新增画中画（设定中开启，预设关闭）\n- 影片列表新增「今日首种」「昨日首种」标签\n- 磁链列表新增 ED2K 连结\n- 切到后台时，最近任务里的 App 画面会被模糊，保护隐私\n- 设置里新增「高刷新率」（仅安卓）和「萤幕常亮」开关，预设都开启\n- 重构离线下载：支援断点续传，下载完直接储存成 MP4\n- 最佳化注册帐号流程\n- 新增简体中文介面：可在「设置 → 多语言」选择「简体中文」。\n- 新增「预测性返回」开关（Android 14 以上）：位于「设置」。\n- 首页「我的关注」：预设标签可删除，删光后可一键加回常用标签\n- 播放器左右滑动调整进度更精准：小幅滑动微调，大幅滑动快速跳转\n- 回馈输入框支援换行\n- 未付款订单新增「补充信息给客服」：可按客服留言补充文字或截图。\n- 修正安卓连续快速滑动返回后，之后每次返回都会一次退两页的问题。\n- 修正 Android 15 使用三键导览时，画面底部被系统导览列遮住、按钮无法点击的问题。\n- 修正 Android 返回手势导致画面无法点击的问题\n- 修正深色模式下，进入或返回页面时画面闪白的问题\n- 修正影片详情页底部磁链列表上拉不顺的问题\n- 其他最佳化和 BUG 修复\n\n\n⚠️ Android 版系统要求： Android 12+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的侧载安装。",
                     "translationChecked": true,
                     "translationMode": "traditional",
-                    "translationSourceLang": "繁体中文"
+                    "translationEngine": "OpenCC"
                 }
             ],
             "bundleIdentifier": "com.javdb6.com",
@@ -139,7 +139,7 @@
                     "translatedDescription": "- Aidoku 2026 年回顾：12 月 1 日检查设置！\n- 更多下载选项：下载下一个未读的 1、5 或 10 章 (@bcmeireles)。\n- 改进的源搜索：通过 URL 和备用名称搜索已安装的源。\n- 修复了网络漫画阅读器错误地将章节标记为已读的问题。\n- 其他小错误修复和功能：请参阅[网站](https://aidoku.app/release-notes/)以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.9-4",
@@ -155,7 +155,7 @@
                     "translatedDescription": "0.9 的小型构建更新，修复了许多错误。\n\n- 修复了一些网页无法在网络漫画阅读器中加载的问题\n- 改进了网络漫画阅读器的内存使用情况（希望修复阅读多个章节后崩溃的问题）\n- 修复了在 macOS 应用程序中搜索任意位置时发生的崩溃问题\n- 各种其他错误修复",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.9",
@@ -171,7 +171,7 @@
                     "translatedDescription": "- OCR 词典支持（iOS 18+）：在应用程序中导入读谷兼容词典并在阅读时查找单词。\n- Suwayomi 内置源：从 Suwayomi 实例读取和跟踪，就像 Komga 和 Kavita 一样。\n- 网络漫画阅读器自动滚动：启用并按下播放按钮即可滚动，而无需触摸您的设备。\n- 修复了 CloudFlare 处理：导致外部源中断的 CloudFlare 问题应该得到解决。\n- 整体性能改进：库加载速度更快（@Amqx），并且网络漫画阅读器得到了改进。\n- 源稳定性修复和禁用选项：源导致应用程序崩溃的问题不应再次发生，现在您甚至可以禁用损坏的源，直到收到更新为止。\n- 更多内容：请参阅[网站](https://aidoku.app/release-notes/) 以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.8.4",
@@ -187,7 +187,7 @@
                     "translatedDescription": "- 针对 iOS 27 的修复：修复了冻结应用程序的设置页面以及其他较小的视觉问题。\n- 改进了备份恢复时间：恢复现在需要几秒钟而不是几分钟。 （@Amqx）\n- 下载页面重试失败：从具有严格速率限制的来源下载的章节中丢失页面的可能性较小。 （@pxseu）\n- 新章节通知（实验性）：当 Aidoku 在后台刷新时，如果启用，应发送新章节通知。 （@Zareix）\n- 各种其他错误修复和小功能：请参阅[网站](<https://aidoku.app/release-notes/>)以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.8.3",
@@ -203,7 +203,7 @@
                     "translatedDescription": "- 新的迁移流程：查看系列详细信息并可选择复制数据而不是完全迁移。\n- Kavita API 密钥登录：除了 OIDC 和基本身份验证之外，如果 API 密钥更适合您，还可以使用它。\n- 连续间隙阅读模式：类似于网络漫画模式，但页面之间有间隙。\n- 修复了跟踪器搜索栏：应在 iOS 26.4+ 上再次显示。\n- 改进的双页阅读器：新的页面偏移设置和双页处理修复。\n- 各种其他错误修复和小功能：请参阅[网站](<https://aidoku.app/release-notes/>)以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.8.2",
@@ -219,7 +219,7 @@
                     "translatedDescription": "- 过滤器组：将库过滤器配置保存到类别库项目。\n- 保存的源搜索：保存和加载源中的搜索文本和过滤器配置。\n- MangaBaka 跟踪器：登录 mangabaka.org 并跟踪项目。\n- 滑动时隐藏栏设置：滑动到下一页后自动关闭阅读器中的栏。\n- 缺少源列表指示器：如果源已从源列表中删除并且将不再接收更新，则会显示警告。\n- 改进的文本阅读器（实验性）：现在具有分页阅读样式和纯文本章节的字体配置。\n- Scanlator 亲和力：更喜欢您已经阅读的 Scanlator 的后续章节。\n- Komga/Kavita 镜像列表选项和各种源改进\n- 各种错误修复和稳定性改进：请参阅[网站](https://aidoku.app/release-notes/)以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.8.1",
@@ -235,7 +235,7 @@
                     "translatedDescription": "- 固定来源应保持固定状态\n- 从备份恢复章节时出错已解决\n- 见解页面更准确地确定章节阅读数\n- Kavita 源登录问题已解决\n- 许多其他修复（30+）！请查看[网站](https://aidoku.app/release-notes/) 以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.8",
@@ -251,7 +251,7 @@
                     "translatedDescription": "- 新图标：更新了液体玻璃。\n- 流畅的过渡：Aidoku 现在适用于更多 iOS 26 应用程序，让您可以通过滑动来关闭阅读器和其他视图。\n- 见解：现在可以跟踪阅读时间（从本次更新开始），您可以在见解页面中查看阅读统计数据。\n- 库改进：列表模式、附加过滤器选项、持久过滤器和改进的多选。\n- 自动阅读器背景颜色选项：根据页面颜色确定阅读器背景。\n- 实时文本支持：通过按页面图像右下角的实时文本图标，复制文本并使用 Apple 内置的图像文本翻译功能。\n- 隐身指示器：顶部的明显横幅现在会在阅读历史记录不会被跟踪时提醒您。\n- 修复了库刷新：现在应该更加稳定/一致，因为我最近看到很多人遇到问题。\n- 还有很多其他的东西！请查看[网站](https://aidoku.app/release-notes/) 以获取更完整的列表。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.7.3",
@@ -267,7 +267,7 @@
                     "translatedDescription": "- 后台下载（iOS 26+）：下载（和库刷新）完成后，请随时关闭应用程序。\n- 下载压缩：默认情况下，下载速度明显加快并减少存储使用量，并且您现在可以将下载的章节导出为 cbz 文件。\n- 自动备份：Aidoku 现在可以在后台安排定期备份，以防万一发生问题并且您需要恢复旧数据。\n- 内置 Kavita 源和跟踪器（就像 Komga 一样）。\n- 新的搜索选项卡：重新设计的外观，现在带有过滤器选项和搜索历史记录。\n- 本地文件改进：现在可以从 ComicInfo.xml 文件中解析元数据（现在从其他来源下载可以保存此内容）。\n- 下载徽章：查看您有多少已下载的章节，位于未读徽章旁边。\n- 许多错误修复：各种 iPadOS 问题、Komga PDF 页面、下载崩溃、自动跟踪逻辑等。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 },
                 {
                     "version": "0.7.2",
@@ -283,7 +283,7 @@
                     "translatedDescription": "- 新的设置选项卡：现在提供更好的组织和搜索支持。\n- 宽页面隔离和拆分：当使用双页面布局时（例如在 iPad 上），可以检测和隔离宽页面，当使用单页面布局时，有一个新选项可以自动拆分为两页。\n- Komga 跟踪器：自动跟踪 Komga 源的阅读历史记录，包括各个卷中的页面进度。\n- 库刷新进度条：当库刷新开始时，现在可以更好地指示完成进度。\n- 备份用户设置：现在可以配置备份的内容，并允许包含用户设置。\n- 其他功能和修复：搜索结果中的内容评级标签、反向点击区域选项、Bangumi 跟踪器、章节发布的相对日期以及许多错误修复！\n\n最新的 ipa 是 `Aidoku.ipa`，版本 0.7.2 (3)，直至提交为 6089aefa58d4a2bd77c0c93dcad40deb19bbf6。",
                     "translationChecked": true,
                     "translationMode": "foreign",
-                    "translationSourceLang": "英文"
+                    "translationEngine": "Google"
                 }
             ],
             "bundleIdentifier": "app.aidoku.Aidoku",
@@ -308,7 +308,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.18.1",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.18.0",
@@ -323,7 +323,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.18.0",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.6",
@@ -339,7 +339,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.6",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.5",
@@ -355,7 +355,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.5",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.4",
@@ -371,7 +371,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.4",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.3",
@@ -387,7 +387,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.3",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.2",
@@ -403,7 +403,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.2",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.1",
@@ -419,7 +419,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.1",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.17.0",
@@ -435,7 +435,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.0",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.16.1",
@@ -451,7 +451,7 @@
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.1",
                     "translatedDescription": "",
                     "translationChecked": true,
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.15.6",
@@ -464,7 +464,7 @@
                     "releaseTag": "HentaiPark_0.15.6",
                     "sourceTag": "v0.15.6",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.15.5",
@@ -477,7 +477,7 @@
                     "releaseTag": "HentaiPark_0.15.5",
                     "sourceTag": "v0.15.5",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.15.4",
@@ -490,7 +490,7 @@
                     "releaseTag": "HentaiPark_0.15.4",
                     "sourceTag": "v0.15.4",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.4",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.15.3",
@@ -503,7 +503,7 @@
                     "releaseTag": "HentaiPark_0.15.3",
                     "sourceTag": "v0.15.3",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.3",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.15.2",
@@ -516,7 +516,7 @@
                     "releaseTag": "HentaiPark_0.15.2",
                     "sourceTag": "v0.15.2",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.2",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.15.1",
@@ -529,7 +529,7 @@
                     "releaseTag": "HentaiPark_0.15.1",
                     "sourceTag": "v0.15.1",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.1",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 },
                 {
                     "version": "0.14.8",
@@ -542,7 +542,7 @@
                     "releaseTag": "HentaiPark_0.14.8",
                     "sourceTag": "v0.14.8",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.14.8",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 }
             ],
             "bundleIdentifier": "com.hentaipark.hentaiPark",
@@ -568,7 +568,7 @@
                     "translatedDescription": "",
                     "translationChecked": true,
                     "translationMode": "skip",
-                    "translationSourceLang": ""
+                    "translationEngine": ""
                 }
             ],
             "defaultDeveloper": "uclort",
