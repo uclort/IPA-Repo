@@ -14,6 +14,78 @@
                     "releaseTag": "JavDB_1.9.46",
                     "sourceTag": "v1.9.46",
                     "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.46"
+                },
+                {
+                    "version": "1.9.44",
+                    "buildVersion": "1.9.44",
+                    "date": "2026-12-10T01:11:41Z",
+                    "localizedDescription": "1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\n3. 清單詳情頁支援「批量移除」影片\n4. 近期瀏覽支援多選移除\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\n6. 找磁鏈結果選單新增「使用Pikpak打開」\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\n9. 關於頁顯示其他可用網址\n10. 看短評分頁內容優化\n11. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.44/JavDB_1.9.44.ipa",
+                    "size": 14682731,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.44",
+                    "sourceTag": "v1.9.44",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.44"
+                },
+                {
+                    "version": "1.9.43",
+                    "buildVersion": "1.9.43",
+                    "date": "2026-12-01T05:10:57Z",
+                    "localizedDescription": "- 影片封面增加破解可播放標籤\n- 「最新」頁在「全部」和「有碼」分類下，篩選列新增「LTX磁鏈」和「LTX可播放」\n- 類別篩選新增「可播放(破解)」\n- 修正 1.9.42 長按輸入框時整個畫面變空白、沒辦法貼上的問題。\n- 修正部分舊機型影片離線下載後合併失敗、或合併後聲音中斷的問題（Android）。\n- 修正部分 Android 10 機型（如 Redmi 聯發科機種）影片完全無法播放的問題。\n- 修正 iPhone 橫向全螢幕播放時，底部控制列離邊緣太遠、進度條下方露出一條沒變暗的畫面的問題。\n- 其他優化和修正。\n\n⚠️ Android 版系統要求： Android 12+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.43/JavDB_1.9.43.ipa",
+                    "size": 14525898,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.43",
+                    "sourceTag": "v1.9.43",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.43"
+                },
+                {
+                    "version": "1.9.42",
+                    "buildVersion": "1.9.42",
+                    "date": "2026-11-29T01:54:45Z",
+                    "localizedDescription": "- 支持 Android 10 和 11\n- 「看短評」页恢复「上周热评」「上月热评」\n- 优化界面表现\n- 修复部分片源离线下载合并失败的问题。\n- 修复Android 指纹解锁问题。\n\n⚠️ Android 版系統要求 Android 10+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.42/JavDB_1.9.42.ipa",
+                    "size": 14526645,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.42",
+                    "sourceTag": "v1.9.42",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.42"
+                },
+                {
+                    "version": "1.9.41",
+                    "buildVersion": "1.9.41",
+                    "date": "2026-11-21T11:48:21Z",
+                    "localizedDescription": "- 修正離線下載閃退問題\n- 離線影片支援系統分享\n- 匯出的影片檔名改為「番號_下載完成日期」，方便辨認與整理\n\n⚠️ Android 版系統要求 Android 12+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.41/JavDB_1.9.41.ipa",
+                    "size": 14394317,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.41",
+                    "sourceTag": "v1.9.41",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.41"
+                },
+                {
+                    "version": "1.9.40",
+                    "buildVersion": "1.9.40",
+                    "date": "2026-11-20T16:32:01Z",
+                    "localizedDescription": "1.9.40 正式版更新內容：\n\n- 修正部分華為麒麟機型無法播放影片的問題\n- 增加平板支援橫向使用\n- 增加字號大小設定，可跟隨系統或手動選擇五種大小\n- 增加「APP切換列表畫面模糊」設定開關\n- 修復拖動進度後播放器卡住或從頭播放的問題\n- 修復iOS Face ID 被要求2次的問題\n- 其他優化和問題修復\n\n⚠️ Android 版系統要求 Android 12+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.40/JavDB_1.9.40.ipa",
+                    "size": 14387781,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.40",
+                    "sourceTag": "v1.9.40",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.40"
+                },
+                {
+                    "version": "1.9.39",
+                    "buildVersion": "1.9.39",
+                    "date": "2026-11-18T07:46:34Z",
+                    "localizedDescription": "1.9.39 正式版更新內容：\n\n- 通知：在「我的」裡查看站內通知，有新消息時會顯示小紅點\n- 我的回饋：可以查看自己提交過的回饋，和客服來回對話，回覆裡也能附圖片\n- 高級搜索：可以按類別、日期、評分、演員、片商、類別標籤等條件組合搜索\n- 手氣不錯：首頁新增入口，隨機推薦影片，可以一鍵換一組\n- 改版「看短評」板塊\n- 平板介面初步適配\n- Android 新增畫中畫（設定中開啟，預設關閉）\n- 影片列表新增「今日首種」「昨日首種」標籤\n- 磁鏈列表新增 ED2K 連結\n- 切到後台時，最近任務裡的 App 畫面會被模糊，保護隱私\n- 設置裡新增「高刷新率」（僅安卓）和「螢幕常亮」開關，預設都開啟\n- 重構離線下載：支援斷點續傳，下載完直接儲存成 MP4\n- 最佳化註冊帳號流程\n- 新增簡體中文介面：可在「設置 → 多語言」選擇「簡體中文」。\n- 新增「預測性返回」開關（Android 14 以上）：位於「設置」。\n- 首頁「我的關注」：預設標籤可刪除，刪光後可一鍵加回常用標籤\n- 播放器左右滑動調整進度更精準：小幅滑動微調，大幅滑動快速跳轉\n- 回饋輸入框支援換行\n- 未付款訂單新增「補充信息給客服」：可按客服留言補充文字或截圖。\n- 修正安卓連續快速滑動返回後，之後每次返回都會一次退兩頁的問題。\n- 修正 Android 15 使用三鍵導覽時，畫面底部被系統導覽列遮住、按鈕無法點擊的問題。\n- 修正 Android 返回手勢導致畫面無法點擊的問題\n- 修正深色模式下，進入或返回頁面時畫面閃白的問題\n- 修正影片詳情頁底部磁鏈列表上拉不順的問題\n- 其他最佳化和 BUG 修復\n\n\n⚠️ Android 版系統要求： Android 12+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.39/JavDB_1.9.39.ipa",
+                    "size": 14291119,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.39",
+                    "sourceTag": "v1.9.39",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.39"
                 }
             ],
             "bundleIdentifier": "com.javdb6.com",
@@ -36,6 +108,114 @@
                     "releaseTag": "Aidoku_0.9.1",
                     "sourceTag": "v0.9.1",
                     "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1"
+                },
+                {
+                    "version": "0.9-4",
+                    "buildVersion": "4",
+                    "date": "2026-10-16T22:25:27Z",
+                    "localizedDescription": "A small build update for 0.9 with a number of bug fixes.\n\n- Fixed some pages not loading in webtoon reader\n- Improved webtoon reader memory usage (hopefully fixes crash after reading multiple chapters)\n- Fixed crash when searching anywhere in the macOS app\n- Various other bug fixes",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.9-4/Aidoku_0.9-4.ipa",
+                    "size": 14753154,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.9-4",
+                    "sourceTag": "v0.9-4",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9-4"
+                },
+                {
+                    "version": "0.9",
+                    "buildVersion": "3",
+                    "date": "2026-09-03T20:17:08Z",
+                    "localizedDescription": "- OCR dictionary support (iOS 18+): import Yomitan-compatible dictionaries in the app and look up words while reading.\n- Suwayomi built-in source: read and track from a Suwayomi instance, just like Komga and Kavita.\n- Auto scroll for webtoon reader: enable and press the play button to scroll without touching your device.\n- Fixed CloudFlare handling: CloudFlare issues that caused external sources to break should be resolved.\n- Overall performance improvements: the library loads much faster (@Amqx), and the webtoon reader was improved.\n- Source stability fixes and disable option: the issue where sources were causing the app to crash should not happen again, and now you can even disable a source that is broken until it receives an update.\n- Many more things: see [the website](https://aidoku.app/release-notes/) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.9/Aidoku_0.9.ipa",
+                    "size": 14731108,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.9",
+                    "sourceTag": "v0.9",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9"
+                },
+                {
+                    "version": "0.8.4",
+                    "buildVersion": "1",
+                    "date": "2026-07-03T05:27:41Z",
+                    "localizedDescription": "- Fixes for iOS 27: fixed settings pages freezing the app, along with other minor visual issues.\n- Improved backup restore time: restores should now take seconds instead of minutes. (@Amqx)\n- Failed download page retrying: less chance of missing pages in downloaded chapters from sources with aggressive rate limits. (@pxseu)\n- New chapter notifications (experimental): when Aidoku refreshes in the background, notification(s) of new chapters should be sent if enabled. (@Zareix)\n- Various other bug fixes and small features: see [the website](<https://aidoku.app/release-notes/>) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.8.4/Aidoku_0.8.4.ipa",
+                    "size": 10136987,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.8.4",
+                    "sourceTag": "v0.8.4",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.8.4"
+                },
+                {
+                    "version": "0.8.3",
+                    "buildVersion": "3",
+                    "date": "2026-05-18T19:02:38Z",
+                    "localizedDescription": "- New migration flow: view series details and optionally copy data instead of completely migrating.\n- Kavita API key login: in addition to OIDC and basic auth, use an API key if it works better for you.\n- Continuous with gaps reading mode: like the Webtoon mode, but with gaps between pages.\n- Fixed tracker search bar: should show again on iOS 26.4+.\n- Improved double page reader: new page offset setting and double page handling fixes.\n- Various other bug fixes and small features: see [the website](<https://aidoku.app/release-notes/>) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.8.3/Aidoku_0.8.3.ipa",
+                    "size": 9287296,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.8.3",
+                    "sourceTag": "v0.8.3",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.8.3"
+                },
+                {
+                    "version": "0.8.2",
+                    "buildVersion": "4",
+                    "date": "2026-03-18T13:47:13Z",
+                    "localizedDescription": "- Filter groups: save library filter configurations to categories library items.\n- Saved source searches: save and load search text and filter configurations in sources.\n- MangaBaka tracker: log in and track items with mangabaka.org.\n- Hide bars on swipe setting: automatically dismiss bars in the reader after swiping to the next page.\n- Missing source list indicator: displays a warning if a source was removed from a source list and will no longer receive updates.\n- Improved text reader (experimental): now with a paged reading style and font configuration for text-only chapters.\n- Scanlator affinity: prefers next chapters from the scanlator you're already reading.\n- Komga/Kavita mirror list option and various source improvements\n- Various bug fixes and stability improvements: see [the website](https://aidoku.app/release-notes/) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.8.2/Aidoku_0.8.2.ipa",
+                    "size": 9119989,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.8.2",
+                    "sourceTag": "v0.8.2",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.8.2"
+                },
+                {
+                    "version": "0.8.1",
+                    "buildVersion": "3",
+                    "date": "2026-02-09T15:18:25Z",
+                    "localizedDescription": "- Pinned sources should stay pinned\n- Error when restoring chapters from backup resolved\n- Insights page more accurately determines chapter read count\n- Kavita source login issues resolved\n- Lots of other fixes (30+)! Check [the website](https://aidoku.app/release-notes/) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.8.1/Aidoku_0.8.1.ipa",
+                    "size": 8636349,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.8.1",
+                    "sourceTag": "v0.8.1",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.8.1"
+                },
+                {
+                    "version": "0.8",
+                    "buildVersion": "3",
+                    "date": "2026-01-03T16:07:38Z",
+                    "localizedDescription": "- New icon: updated for liquid glass.\n- Fluid transitions: Aidoku now fits in with more iOS 26 apps, letting you swipe to close the reader and other views.\n- Insights: reading time is now tracked (starting from this update), and you can see reading statistics in the insights page.\n- Library improvements: list mode, additional filter options, persistent filters, and improved multi-select.\n- Auto reader background color option: determine the reader background based on page color.\n- Live Text support: copy text and use Apple's built in image text translation feature by pressing the live text icon in the bottom right corner of page images.\n- Incognito indicator: a noticeable banner at the top now reminds you when reading history won't be tracked.\n- Fixed library refresh: should be more stable/consistent now, as I've seen a lot of people with issues recently.\n- Lots of other things! Check [the website](https://aidoku.app/release-notes/) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.8/Aidoku_0.8.ipa",
+                    "size": 8599915,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.8",
+                    "sourceTag": "v0.8",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.8"
+                },
+                {
+                    "version": "0.7.3",
+                    "buildVersion": "4",
+                    "date": "2025-11-17T15:00:18Z",
+                    "localizedDescription": "- Background downloading (iOS 26+): feel free to switch off the app while your downloads (and library refresh) complete.\n- Download compression: downloading should now be significantly faster and result in less storage usage by default, and you can now export downloaded chapters as cbz files.\n- Automatic backups: Aidoku can now schedule periodic backups in the background just in case something happens and you need to restore old data.\n- Built-in Kavita source and tracker (just like Komga).\n- New search tab: redesigned look, now with filter options and search history.\n- Local files improvements: metadata can now be parsed from ComicInfo.xml files (and downloads from other sources now save this).\n- Download badges: see how many downloaded chapters you have, next to the unread badge.\n- Many bug fixes: various iPadOS issues, Komga PDF pages, download crashes, auto tracking logic, etc.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.7.3/Aidoku_0.7.3.ipa",
+                    "size": 6197921,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.7.3",
+                    "sourceTag": "v0.7.3",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.7.3"
+                },
+                {
+                    "version": "0.7.2",
+                    "buildVersion": "3",
+                    "date": "2025-10-15T17:54:22Z",
+                    "localizedDescription": "- New settings tab: now with better organization and search support.\n- Wide page isolation and splitting: when using the double page layout (e.g. on iPads), wide pages can be detected and isolated, and when using the single page layout, there’s a new option to automatically split into two pages.\n- Komga tracker: automatically tracks reading history for Komga sources, including page progress in individual volumes.\n- Library refresh progress bar: when a library refresh starts, there’s now a better indicator of the progress towards completion.\n- Backup user settings: the content that’s backed up can now be configured, and allows including user settings.\n- Other features and fixes: content rating tags in search results, an invert tap zones option, a Bangumi tracker, relative dates for chapter releases, and many bug fixes!\n\nThe latest ipa is `Aidoku.ipa`, build 0.7.2 (3), up to commit be6089aefa58d4a2bd77c0c93dcad40deb19bbf6.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.7.2/Aidoku_0.7.2.ipa",
+                    "size": 5818726,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.7.2",
+                    "sourceTag": "v0.7.2",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.7.2"
                 }
             ],
             "bundleIdentifier": "app.aidoku.Aidoku",
@@ -58,6 +238,102 @@
                     "releaseTag": "HentaiPark_0.18.1",
                     "sourceTag": "v0.18.1",
                     "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.18.1"
+                },
+                {
+                    "version": "0.18.0",
+                    "buildVersion": "98",
+                    "date": "2026-12-22T06:35:38Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n\n- iPhone、iPad 和 macOS 可使用原生客户端浏览站点、管理书库和阅读作品。Linux 桌面预览版提供 Ubuntu 26.04 x86_64 安装包。\n- Android、Apple、Windows 和 Web 可直接阅读本地漫画文件夹，每个子文件夹对应一本书，原文件保持只读。\n- Apple、Windows、Linux 和 Web 的站点列表可跳到指定页。Web 支持批量启停站点、调整顺序和更改发现分组。\n- Windows 和 Linux 的酒馆支持从中间消息创建分支、编辑和回滚。Web 可单独保存并导出一段会话。\n- Linux 漫画阅读器可拆分宽页、调整翻页区域，并设置灰度、反色、暖色和亮度。\n\n### 改进\n\n- 首次打开页面时，加载指示器居中显示在内容区。刷新和翻页时保留已有内容。\n- Android 短视频在拖动时继续播放，松手切换，页面停稳后再更新观看历史。\n- Android 小说可在调整字号和行距时预览排版，漫画阅读器改进了双页显示、缩放和翻页。\n- 作品详情按组展示标签。图片反搜可先裁剪图片，再选择一个或多个服务查找出处。\n- 视频拖动时可预览进度，长按加速后松手恢复原倍速。直播弹幕会避开播放控件。\n- Android 音声可从文件目录选择曲目，按字幕跳转。Web 重新打开音声时会恢复专辑曲目和时间轴。\n- 备份可用密码加密，仍可导入旧版明文备份。Web 支持通过 Docker Hub 或 GHCR 部署稳定版。\n\n### 修复\n\n- 修复 Android 漫画预加载完成后翻页或退出阅读时可能闪退的问题。\n- 修复 Android 音声开始播放后进度可能不更新的问题。\n- 修复 Windows 在收到较早的阅读进度时可能无法继续写入书库的问题，并改进收藏和历史的媒体类型识别。\n- 修复 Windows 切换分区后筛选范围和选中状态不一致的问题。\n- 修复游戏按键在隐藏控制区或窗口失去焦点后可能保持按下的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.23 改用原站最新列表，修正后续页面的加载顺序。\n\n## English\n\n### New\n\n- Native apps for iPhone, iPad and macOS let you browse sites, manage your library and read works. The Linux desktop preview is available for Ubuntu 26.04 x86_64.\n- Android, Apple devices, Windows and Web can open local comic folders. Each subfolder appears as a book, and the original files remain read-only.\n- Jump to a specific page in site listings on Apple devices, Windows, Linux and Web. On Web, you can also enable, disable, reorder and regroup multiple sites at once.\n- In Tavern on Windows and Linux, you can branch from an earlier message, edit messages and roll back a conversation. Web can save and export a single conversation.\n- The Linux comic reader can split wide pages, customize tap zones and adjust grayscale, color inversion, warmth and dimming.\n\n### Improvements\n\n- Loading indicators now appear in the center of the content area when a page first opens. Existing content stays visible during refreshes and pagination.\n- On Android, short videos keep playing as you drag. Release to switch videos. Watch history updates once the page settles.\n- Preview font size and line spacing changes in the Android novel reader. The comic reader improves two-page layouts, zooming and page turns.\n- Work details now group related tags. Crop an image before searching for its source with one or more reverse image search services.\n- Preview the playback position while seeking and release a long press to return to the previous speed. Live comments stay clear of playback controls.\n- On Android, pick audio tracks from the file list or jump to a subtitle. Web restores the album track list and timeline when you reopen an audio work.\n- Backups support password encryption and can still import older unencrypted files. You can deploy the stable Web release from Docker Hub or GHCR.\n\n### Fixes\n\n- Fixed a crash on Android when turning pages or leaving the comic reader after pages finished preloading.\n- Fixed an issue on Android where audio progress could stop updating after playback started.\n- Fixed a Windows issue where an older progress update could block subsequent library writes. Favorites and history now identify media types more reliably.\n- Fixed inconsistent filters and selection when switching sections in Windows.\n- Fixed game controls that could remain pressed after hiding the controls or switching away from the window.\n\n### Plugin updates\n\n- JMComic 0.0.23 now uses the site's latest releases list and loads subsequent pages in the correct order.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.18.0/HentaiPark_0.18.0.ipa",
+                    "size": 20669375,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.18.0",
+                    "sourceTag": "v0.18.0",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.18.0"
+                },
+                {
+                    "version": "0.15.6",
+                    "buildVersion": "87",
+                    "date": "2026-12-05T19:42:57Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n\n### 修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n\n### 插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n\n### 注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\n\n## English\n\n### New\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\n\n### Fixes\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\n- Fixed an error that reported invalid version information when checking for app updates.\n- Fixed playback links failing to load for some AI dramas on Windows and restored the original error message when a site request fails.\n- Fixed a Windows shutdown hang that could occur after opening a site.\n- Windows shortcuts, the taskbar, the title bar and the installer now show the app icon.\n\n### Plugin updates\n- Pornhub 0.0.14 supports browsing a creator’s full video list page by page.\n\n### Notes\n- If an older version reports invalid version information, download the package for your device from this GitHub release and install it over your existing copy.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.15.6/HentaiPark_0.15.6.ipa",
+                    "size": 18053575,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.15.6",
+                    "sourceTag": "v0.15.6",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
+                },
+                {
+                    "version": "0.15.5",
+                    "buildVersion": "86",
+                    "date": "2026-11-29T00:11:59Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable and split-screen layouts adapt to the window, hinge and system bars. Returning to Discover restores your browsing position.\n- On Windows, open the article body, launch an online game or choose a resource channel from the detail page. Character cards can open or start a local Tavern conversation.\n- Windows and mobile can exchange reading notes, Tavern resources, edit history and conversations. Web and Android can exchange favorite categories, progress, history, notes, subscriptions, Tavern data, shared settings and optional site sign-in data. Restore reports identify items the destination could not import.\n\n### Fixes\n- Fixed Android video unexpectedly switching back to portrait and reloading after entering fullscreen, and playback and resume issues in split screen or after backgrounding the app.\n- Fixed media connection failures on some networks and Chinese font fallback and novel layout issues on iOS.\n- Fixed a Windows startup crash caused by missing interface resources and inconsistent settings, site sessions and library data after an interrupted restore.\n- Web backups exclude Tavern model connections, parameters and API keys. Importing an older backup preserves the local model configuration.\n\n### Plugin updates\n- E-Hentai 0.0.23, nhentai 0.0.14, JM 0.0.13 and WNACG 0.0.9 support filtering works by multiple tags.\n- 51CG, Heiliao and MRDS have been updated to 0.0.11 with improved video parsing in posts.\n- yande.re 0.0.11, Gelbooru 0.0.11 and HentaiHaven 0.0.6 improve detail loading. yande.re also fixes loading original images.\n- Picacomic 0.0.14 fixes list parsing and pagination.\n\n### Notes\n- Older Web backups may still contain model API keys. Updating the app leaves those files intact. If you shared such a file, rotate the key with your model provider.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.15.5/HentaiPark_0.15.5.ipa",
+                    "size": 18037274,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.15.5",
+                    "sourceTag": "v0.15.5",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5"
+                },
+                {
+                    "version": "0.15.4",
+                    "buildVersion": "85",
+                    "date": "2026-11-20T02:09:37Z",
+                    "localizedDescription": "## 中文\n\n### 改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n\n### 修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\n\n## English\n\n### Improvements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\n\n### Fixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur in article lists and repeated use of damaged cached images when retrying offline downloads.\n- Improved opening and resuming downloads of offline articles with many attachments.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.15.4/HentaiPark_0.15.4.ipa",
+                    "size": 18027346,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.15.4",
+                    "sourceTag": "v0.15.4",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.4"
+                },
+                {
+                    "version": "0.15.3",
+                    "buildVersion": "84",
+                    "date": "2026-11-19T10:19:57Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n- 酒馆域页提供 AI 创作、导入和新建角色卡或世界书的独立入口；资源库页专注保存资源与会话。\n- AI 创作支持自然语言或结构化字段输入，生成预览可顺畅上下滚动，角色卡编辑器统一字段间距。\n- 酒馆会话会出现在主页的会话记录中；对话与资源生成提示词要求直接输出内容，减少额外建议和警告文本。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries from another world book.\n- Enter numeric search filters directly. At startup, app updates appear before plugin updates.\n- The Tavern domain now has dedicated AI creation, import and new character or world book entry points. The library focuses on saved resources and sessions.\n- AI creation supports natural-language or structured field input, generated previews scroll with the page, and character-card fields use consistent spacing.\n- Tavern sessions now appear in the home session history. Chat and resource-generation prompts request direct output without extra advice or warnings.\n\n### Plugin updates\n- RisuRealm 0.0.4 adds an adult-content visibility setting and improves world book filtering.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.15.3/HentaiPark_0.15.3.ipa",
+                    "size": 18035069,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.15.3",
+                    "sourceTag": "v0.15.3",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.3"
+                },
+                {
+                    "version": "0.15.2",
+                    "buildVersion": "83",
+                    "date": "2026-11-19T04:42:15Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries from another world book.\n- Enter numeric search filters directly. At startup, app updates appear before plugin updates.\n\n### Plugin updates\n- RisuRealm 0.0.4 adds an adult-content visibility setting and improves world book filtering.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.15.2/HentaiPark_0.15.2.ipa",
+                    "size": 18025060,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.15.2",
+                    "sourceTag": "v0.15.2",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.2"
+                },
+                {
+                    "version": "0.15.1",
+                    "buildVersion": "82",
+                    "date": "2026-11-18T14:11:23Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n- 新增 Windows 桌面客户端，提供 x64 与 ARM64 安装包和便携包。\n- 站内搜索和栏目可分别记住筛选条件，并按日期范围查看作品。\n\n### 改进\n- Android 站内多语言搜索移入搜索栏，Web 结果页可直接调整筛选并保留关键词。\n- 改进移动端阅读和播放时的系统栏、屏幕方向恢复，以及 iOS 分享体验。\n\n### 修复\n- 修复 iOS 17 及以上版本内置网页的 HTTP 代理配置。\n- Android 下载多选可通过返回键退出，切换标签时清除勾选，并减少后台下载进度引起的界面刷新。\n- 修复移动端书库写入失败后影响后续保存，以及后台下载中断影响其他任务的问题。\n\n### 插件更新\n- E-Hentai 0.0.22：可拖动最低评分滑块，精确到 0.01 星。\n- itch.io 0.0.4、鲲 Galgame 0.0.11：itch.io 搜索支持作者和游戏类型筛选，鲲 Galgame 搜索支持资源平台和语言筛选。\n- 黄豆短剧 0.0.13、91短剧 0.0.13、黄果短剧 0.0.16：改进站点连接。\n\n## English\n\n### New\n- Add a Windows desktop client with installers and portable packages for x64 and ARM64.\n- Remember filters separately for each site search and feed, and filter works by date range.\n\n### Improvements\n- Move multilingual search into the Android site search bar and let Web users adjust filters directly on the results page while keeping their query.\n- Improve system bars and orientation restoration during mobile reading and playback, along with sharing on iOS.\n\n### Fixes\n- Fix HTTP proxy configuration for the built-in browser on iOS 17 and later.\n- Let Android users exit download selection with Back, clear selections when switching tabs, and reduce screen updates caused by background downloads.\n- Fix library write failures blocking later saves and interrupted background downloads affecting other tasks on mobile.\n\n### Plugin updates\n- E-Hentai 0.0.22: Set the minimum rating with a slider in increments of 0.01 stars.\n- itch.io 0.0.4 and KUN Galgame 0.0.11: Filter itch.io search results by author and genre, and KUN Galgame search results by resource platform and language.\n- Huangdou Drama 0.0.13, 91 Drama 0.0.13 and Huangguo Drama 0.0.16: Improve site connectivity.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.15.1/HentaiPark_0.15.1.ipa",
+                    "size": 17937496,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.15.1",
+                    "sourceTag": "v0.15.1",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.1"
+                },
+                {
+                    "version": "0.14.8",
+                    "buildVersion": "80",
+                    "date": "2026-11-17T10:43:21Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n- 恢复 iOS 客户端，使用当前的阅读、播放、收藏、翻译、酒馆与备份功能。\n- iOS 接入应用锁、相册保存、系统分享与通知，支持音声后台播放和锁屏播放控制。\n\n### 改进\n- iOS 网页播放器使用独立临时会话，HTML 游戏按作品隔离存档。\n\n### 注意事项\n- iOS 长时间下载与录制建议保持前台；HTML 在线游戏需要 iOS 17 及以上，暂不支持 Flash。\n\n## English\n\n### New\n- Restore the iOS client with current reading, playback, library, translation, Tavern and backup features.\n- Add app lock, photo saving, system sharing and notifications on iOS, with background audio and lock-screen playback controls.\n\n### Improvements\n- Isolate iOS web player sessions and keep separate storage for each HTML game.\n\n### Notes\n- Keep iOS in the foreground for long downloads and recordings; HTML games require iOS 17 or later, and Flash is not supported.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.14.8/HentaiPark_0.14.8.ipa",
+                    "size": 17908200,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.14.8",
+                    "sourceTag": "v0.14.8",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.14.8"
                 }
             ],
             "bundleIdentifier": "com.hentaipark.hentaiPark",
@@ -65,6 +341,28 @@
             "defaultDeveloper": "twobirdsfly",
             "defaultDescription": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
             "iconFile": "icons/com.hentaipark.hentaiPark.png"
+        },
+        "uclort/mori": {
+            "repo": "uclort/Mori",
+            "versions": [
+                {
+                    "version": "4.9.0-swift",
+                    "buildVersion": "49000",
+                    "date": "2026-12-23T05:41:01Z",
+                    "localizedDescription": "## Mori-Swift v4.9.0 (Scraper Core v22)\n\nNative Swift iOS build based on `custom/features`, synced with upstream `coflyn/Mori` **v4.9.0** and **Scraper Core v22**.\n\n### Highlights / 更新内容\n\n- **Upstream Core v22**: Unified `resolveUrl` / `needsResolving` link resolver, Facebook 1080p (`snapsave_render:`), YouTube Server 2 fix, TikTok live photos, Reddit direct embed (up to 1080p & galleries), and Apple Music / TeraBox padded track numbers.\n- **Direct Proxy Links**: Support for `fxtwitter`, `vxtwitter`, `fixupx`, `fixvx`, `kkinstagram`, `spoti.fi`, and `fb.com`.\n- **Native Engine Cleanup**: Delegated indirect link resolution in `EngineHost.js` directly to the shared scraper bundle and passed server choice per request.\n- **Version & Release Alignment**: Aligned app version with upstream (`4.9.0`); renamed Release packaging to `Mori-Swift` (installed app remains `Mori`).\n- **Bilingual Documentation**: Updated `README.md` (English default) & `README.zh-CN.md` for `custom/features`, and switched repository default branch to `custom/features`.\n\n### Installation / 安装\n\n- Download `Mori-Swift-v4.9.0-iOS-Unsigned.ipa` and sideload via **AltStore / SideStore / TrollStore** (requires iOS 16.0+).",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Mori_4.9.0-swift/Mori_4.9.0-swift.ipa",
+                    "size": 1302310,
+                    "minOSVersion": "16.0",
+                    "releaseTag": "Mori_4.9.0-swift",
+                    "sourceTag": "v4.9.0-swift",
+                    "sourceURL": "https://github.com/uclort/Mori/releases/tag/v4.9.0-swift"
+                }
+            ],
+            "defaultDeveloper": "uclort",
+            "defaultDescription": "Client-side media downloader App and CLI built with Capacitor and Node.js.",
+            "bundleIdentifier": "com.mori.downloader",
+            "ipaDisplayName": "Mori",
+            "iconFile": "icons/com.mori.downloader.png"
         }
     }
 }
