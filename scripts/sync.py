@@ -292,6 +292,7 @@ def process_subscription(
     repo_key = src_repo.lower()
     existing_app = metadata.setdefault("apps", {}).get(repo_key, {})
     existing_tags = {v.get("sourceTag") for v in existing_app.get("versions", []) if v.get("sourceTag")}
+    is_first_sync = len(existing_app.get("versions", [])) == 0
 
     # Determine which of the recent releases still need syncing
     missing_pairs = [
@@ -455,6 +456,13 @@ def process_subscription(
         versions.insert(0, version_entry)
         versions.sort(key=lambda x: x.get("date", ""), reverse=True)
         app_meta["versions"] = versions
+        if is_first_sync or is_newest_version:
+            synced_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            app_meta["lastUpdatedAt"] = max(
+                release_date,
+                synced_at,
+                app_meta.get("lastUpdatedAt", ""),
+            )
         changed = True
         print(f"    [{tag}] Done syncing {app_display_name} {version}")
 
@@ -488,8 +496,7 @@ def build_apps_json(
     raw_base = f"https://raw.githubusercontent.com/{target_repo}/{default_branch}"
     icon_base = (source_cfg.get("iconBaseURL") or raw_base).rstrip("/")
 
-    apps_output: list[dict[str, Any]] = []
-    featured_apps: list[str] = []
+    apps_with_sort_key: list[tuple[tuple[str, str], dict[str, Any]]] = []
 
     for sub in config.get("subscriptions", []):
         repo_key = sub["repo"].lower()
@@ -602,9 +609,19 @@ def build_apps_json(
         if sub.get("category"):
             app_entry["category"] = sub["category"]
 
-        apps_output.append(app_entry)
-        if bundle_id not in featured_apps:
-            featured_apps.append(bundle_id)
+        sort_key = (
+            str(app_meta.get("lastUpdatedAt") or latest["date"]),
+            str(latest["date"]),
+        )
+        apps_with_sort_key.append((sort_key, app_entry))
+
+    apps_with_sort_key.sort(key=lambda item: item[0], reverse=True)
+    apps_output = [entry for _, entry in apps_with_sort_key]
+    featured_apps: list[str] = []
+    for entry in apps_output:
+        bid = entry["bundleIdentifier"]
+        if bid not in featured_apps:
+            featured_apps.append(bid)
 
     repo_name = source_cfg.get("name", "IPA Repo")
     repo_icon = source_cfg.get("iconURL", "")

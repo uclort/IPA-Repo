@@ -120,7 +120,8 @@
             "ipaDisplayName": "JavDB",
             "defaultDeveloper": "bdvajstudio",
             "defaultDescription": "javdb official app",
-            "iconFile": "icons/com.javdb6.com.png"
+            "iconFile": "icons/com.javdb6.com.png",
+            "lastUpdatedAt": "2026-12-22T11:09:02Z"
         },
         "aidoku/aidoku": {
             "repo": "Aidoku/Aidoku",
@@ -290,7 +291,8 @@
             "ipaDisplayName": "Aidoku",
             "defaultDeveloper": "Aidoku",
             "defaultDescription": "Manga reading app for iOS, iPadOS, and macOS",
-            "iconFile": "icons/app.aidoku.Aidoku.png"
+            "iconFile": "icons/app.aidoku.Aidoku.png",
+            "lastUpdatedAt": "2026-11-30T19:57:32Z"
         },
         "twobirdsfly/hentai-park": {
             "repo": "twobirdsfly/Hentai-Park",
@@ -549,7 +551,8 @@
             "ipaDisplayName": "HentaiPark",
             "defaultDeveloper": "twobirdsfly",
             "defaultDescription": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
-            "iconFile": "icons/com.hentaipark.hentaiPark.png"
+            "iconFile": "icons/com.hentaipark.hentaiPark.png",
+            "lastUpdatedAt": "2026-12-22T18:20:19Z"
         },
         "uclort/mori": {
             "repo": "uclort/Mori",
@@ -576,7 +579,8 @@
             "defaultDescription": "Client-side media downloader App and CLI built with Capacitor and Node.js.",
             "bundleIdentifier": "com.mori.downloader",
             "ipaDisplayName": "Mori",
-            "iconFile": "icons/com.mori.downloader.png"
+            "iconFile": "icons/com.mori.downloader.png",
+            "lastUpdatedAt": "2026-12-23T05:41:01Z"
         },
         "81199000/guoduo": {
             "repo": "81199000/GuoDuo",
@@ -755,7 +759,8 @@
             "defaultDeveloper": "81199000",
             "bundleIdentifier": "me.rrmm.hongguo",
             "ipaDisplayName": "果多",
-            "iconFile": "icons/me.rrmm.hongguo.png"
+            "iconFile": "icons/me.rrmm.hongguo.png",
+            "lastUpdatedAt": "2026-12-23T08:09:42Z"
         }
     }
 }
