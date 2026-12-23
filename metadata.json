@@ -1,3 +1,70 @@
 {
-    "apps": {}
+    "apps": {
+        "bdvajstudio/javdb": {
+            "repo": "bdvajstudio/javdb",
+            "versions": [
+                {
+                    "version": "1.9.46",
+                    "buildVersion": "1.9.46",
+                    "date": "2026-12-22T11:09:02Z",
+                    "localizedDescription": "1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\n2. 影評分享卡片支持使用原標題\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\n5. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.46/JavDB_1.9.46.ipa",
+                    "size": 14724142,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "JavDB_1.9.46",
+                    "sourceTag": "v1.9.46",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.46"
+                }
+            ],
+            "bundleIdentifier": "com.javdb6.com",
+            "ipaDisplayName": "JavDB",
+            "defaultDeveloper": "bdvajstudio",
+            "defaultDescription": "javdb official app",
+            "iconFile": "icons/com.javdb6.com.png"
+        },
+        "aidoku/aidoku": {
+            "repo": "Aidoku/Aidoku",
+            "versions": [
+                {
+                    "version": "0.9.1",
+                    "buildVersion": "2",
+                    "date": "2026-11-30T19:57:32Z",
+                    "localizedDescription": "- Aidoku Year in Review 2026: check settings on December 1st!\n- More download options: download next unread 1, 5, or 10 chapters (@bcmeireles).\n- Improved source search: search installed sources by URL and alternate names.\n- Fixed webtoon reader incorrectly marking chapters as read.\n- Other small bug fixes and features: see [the website](https://aidoku.app/release-notes/) for a more complete list.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/Aidoku_0.9.1/Aidoku_0.9.1.ipa",
+                    "size": 15039389,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "Aidoku_0.9.1",
+                    "sourceTag": "v0.9.1",
+                    "sourceURL": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1"
+                }
+            ],
+            "bundleIdentifier": "app.aidoku.Aidoku",
+            "ipaDisplayName": "Aidoku",
+            "defaultDeveloper": "Aidoku",
+            "defaultDescription": "Manga reading app for iOS, iPadOS, and macOS",
+            "iconFile": "icons/app.aidoku.Aidoku.png"
+        },
+        "twobirdsfly/hentai-park": {
+            "repo": "twobirdsfly/Hentai-Park",
+            "versions": [
+                {
+                    "version": "0.18.1",
+                    "buildVersion": "99",
+                    "date": "2026-12-22T18:20:19Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n\n- 安装站点时可按名称或分类筛选，只勾选想安装的站点。站点管理也支持筛选和批量操作。\n- 内置翻译在 Google 翻译限流或连接失败时会将相应文字发给微软翻译。自定义翻译服务不受影响。\n\n### 改进\n\n- 作品详情按组展示同系列和相关推荐，支持调整每行预览图数量。Android 可长按标题查看和复制完整原文。\n- 主页书架更适合横屏浏览。没有封面的小说会显示带书名的书封，音声改用紧凑信息卡。\n- 设置按阅读、播放、收藏与下载等用途分组，常用选项可在设置和对应功能页调整。\n- Android 短视频可从标题和按钮区域上下滑动切换，重试失败条目时保留已加载的视频。\n\n### 修复\n\n- 修复 Android 条漫滚动到章节末尾时可能闪退的问题。\n- 改善 Android 在不支持多配置的 WebView 上加载站点的兼容性，站点会话仍保持隔离。\n- 修复旧版 WebView 中浏览列表和站点测速可能无法正常发起请求的问题。\n\n### 插件更新\n\n- 每日大赛 0.0.14 支持查看详情标签、评论和回复。黑料网 0.0.14、51吃瓜网 0.0.14 改进标签去重与链接识别。\n- Hanime1 0.0.14 适配新版列表、分页、播放列表和清晰度选项。\n- 肉视频 0.0.4、肉视频短剧 0.0.4 适配新版页面，短剧会检查分集编号是否重复或缺失。\n- Pixiv 0.0.16 改善漫画筛选下推荐作品过少的问题。\n- Rule34Video 0.0.13 新增最新和热门分区。\n- myfans.jp 0.0.14 修复请求未带上已有登录状态的问题。\n\n## English\n\n### New\n\n- Filter sites by name or category and choose which ones to install. Site management also supports filters and bulk actions.\n- If Google Translate rate-limits a request or the connection fails, the built-in translator sends the affected text to Microsoft Translator. Custom translation services are unaffected.\n\n### Improvements\n\n- Work details group series entries and recommendations. You can adjust the number of previews per row and long-press a title on Android to view and copy the full original text.\n- Home shelves fit landscape screens better. Novels without cover art show a book jacket with the title, and audio works use compact cards.\n- Settings are grouped by task, including reading, playback, favorites and downloads. Common options are available in settings and where you use them.\n- On Android, swipe over titles and buttons to switch short videos. Retrying a failed video keeps other videos ready to play.\n\n### Fixes\n\n- Fixed a possible crash when scrolling to the end of a comic chapter on Android.\n- Improved site loading on Android WebView versions without multiple profile support while keeping site sessions separate.\n- Fixed requests that could fail to start when browsing lists or testing site speeds in older WebViews.\n\n### Plugin updates\n\n- 每日大赛 0.0.14 displays article tags, comments and replies. 黑料网 0.0.14 and 51吃瓜网 0.0.14 improve tag deduplication and link detection.\n- Hanime1 0.0.14 supports the updated listings, pagination, playlists and video quality options.\n- RouVideo 0.0.4 and RouVideo Drama 0.0.4 support the updated site layout. Drama listings now check for duplicate or missing episode numbers.\n- Pixiv 0.0.16 returns more recommendations when filtering by manga.\n- Rule34Video 0.0.13 adds Latest and Popular sections.\n- myfans.jp 0.0.14 fixes requests that could lose an existing login session.",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.18.1/HentaiPark_0.18.1.ipa",
+                    "size": 20988932,
+                    "minOSVersion": "15.0",
+                    "releaseTag": "HentaiPark_0.18.1",
+                    "sourceTag": "v0.18.1",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.18.1"
+                }
+            ],
+            "bundleIdentifier": "com.hentaipark.hentaiPark",
+            "ipaDisplayName": "HentaiPark",
+            "defaultDeveloper": "twobirdsfly",
+            "defaultDescription": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+            "iconFile": "icons/com.hentaipark.hentaiPark.png"
+        }
+    }
 }

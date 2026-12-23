@@ -22,7 +22,7 @@
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#E81C79",
-            "last_tag": ""
+            "last_tag": "v1.9.46"
         },
         {
             "repo": "Aidoku/Aidoku",
@@ -35,7 +35,7 @@
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#FF2D55",
-            "last_tag": ""
+            "last_tag": "v0.9.1"
         },
         {
             "repo": "twobirdsfly/Hentai-Park",
@@ -48,7 +48,7 @@
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#C05A3B",
-            "last_tag": ""
+            "last_tag": "v0.18.1"
         }
     ]
 }
