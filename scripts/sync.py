@@ -75,20 +75,23 @@ class GitHubClient:
     def get_repo_info(self, repo: str) -> dict[str, Any]:
         return self.get_json(f"{GITHUB_API}/repos/{repo}")
 
-    def find_latest_ipa_release(
+    def find_recent_ipa_releases(
         self,
         repo: str,
         asset_pattern: str,
         include_prerelease: bool = False,
-        max_pages: int = 3,
-    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]:
-        """Scan releases newest-first and return the newest release containing a matching IPA asset.
+        limit: int = DEFAULT_MAX_VERSIONS,
+        max_pages: int = 5,
+    ) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        """Scan releases newest-first and return up to `limit` releases containing a matching IPA asset.
 
-        When include_prerelease is False, prefers the newest non-prerelease release with a
-        matching IPA; if none exists, falls back to the newest prerelease with a matching IPA.
+        When include_prerelease is False, prefers non-prerelease releases with a matching IPA;
+        if none exist, falls back to prereleases with a matching IPA.
         """
         regex = re.compile(asset_pattern, re.IGNORECASE)
-        fallback_pre: Optional[tuple[dict[str, Any], dict[str, Any]]] = None
+        target_count = limit if limit and limit > 0 else 10
+        matched_main: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        matched_pre: list[tuple[dict[str, Any], dict[str, Any]]] = []
 
         for page in range(1, max_pages + 1):
             releases = self.get_json(
@@ -110,16 +113,16 @@ class GitHubClient:
                     continue
 
                 if include_prerelease or not rel.get("prerelease"):
-                    return rel, matched_asset
-                if fallback_pre is None:
-                    fallback_pre = (rel, matched_asset)
+                    matched_main.append((rel, matched_asset))
+                    if len(matched_main) >= target_count:
+                        return matched_main
+                elif len(matched_pre) < target_count:
+                    matched_pre.append((rel, matched_asset))
 
             if len(releases) < 30:
                 break
 
-        if fallback_pre is not None:
-            return fallback_pre
-        return None, None
+        return matched_main if matched_main else matched_pre
 
     def list_all_releases(self, repo: str) -> list[dict[str, Any]]:
         results: list[dict[str, Any]] = []
@@ -231,34 +234,36 @@ def process_subscription(
 
     include_pre = bool(sub.get("include_prerelease", False))
     pattern = sub.get("asset_pattern") or r"\.ipa$"
-    release, ipa_asset = gh.find_latest_ipa_release(
+    max_versions = sub.get("max_versions", DEFAULT_MAX_VERSIONS)
+    sync_limit = max_versions if isinstance(max_versions, int) and max_versions > 0 else DEFAULT_MAX_VERSIONS
+
+    recent_pairs = gh.find_recent_ipa_releases(
         src_repo,
         asset_pattern=pattern,
         include_prerelease=include_pre,
+        limit=sync_limit,
     )
-    if not release or not ipa_asset:
+    if not recent_pairs:
         print(f"    No release containing asset matching /{pattern}/ found, skipped.")
-        return False
-
-    tag = str(release.get("tag_name") or "").strip()
-    if not tag:
-        print("    Empty tag_name, skipped.")
         return False
 
     repo_key = src_repo.lower()
     existing_app = metadata.setdefault("apps", {}).get(repo_key, {})
-    existing_tags = {v.get("sourceTag") for v in existing_app.get("versions", [])}
+    existing_tags = {v.get("sourceTag") for v in existing_app.get("versions", []) if v.get("sourceTag")}
 
-    if tag == sub.get("last_tag") and tag in existing_tags:
-        print(f"    Already up to date ({tag}), skipped.")
+    # Determine which of the recent releases still need syncing
+    missing_pairs = [
+        (rel, asset)
+        for rel, asset in recent_pairs
+        if str(rel.get("tag_name") or "").strip() not in existing_tags
+    ]
+
+    newest_tag = str(recent_pairs[0][0].get("tag_name") or "").strip()
+    if not missing_pairs and newest_tag == sub.get("last_tag"):
+        print(f"    Already up to date ({newest_tag}, {len(existing_tags)} versions synced), skipped.")
         return False
 
-    version = sanitize_version(tag)
-    slug = make_slug(sub)
-    release_tag = sanitize_ref(f"{slug}_{version}")
-    asset_name = f"{release_tag}.ipa"
-
-    # Fetch upstream repo info for default description/owner
+    # Fetch upstream repo info once for default description/owner
     try:
         src_repo_info = gh.get_repo_info(src_repo)
     except Exception:
@@ -266,107 +271,133 @@ def process_subscription(
 
     owner = src_repo.split("/")[0]
     upstream_desc = (src_repo_info.get("description") or "").strip()
-    release_title_upstream = (release.get("name") or tag).strip()
-    release_notes = clean_release_notes(
-        release.get("body"),
-        fallback=f"{release_title_upstream} ({src_repo}@{tag})",
-    )
-    release_date = release.get("published_at") or release.get("created_at") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    upstream_url = release.get("html_url") or f"https://github.com/{src_repo}/releases/tag/{tag}"
+    slug = make_slug(sub)
 
-    with tempfile.TemporaryDirectory() as tmpdir:
-        ipa_path = Path(tmpdir) / asset_name
-        print(f"    Downloading {ipa_asset['name']} ({ipa_asset.get('size', 0)} bytes)...")
-        gh.download_file(ipa_asset["browser_download_url"], ipa_path)
+    changed = False
+    # Sync oldest -> newest so GitHub Releases order stays chronological and newest icon wins
+    for release, ipa_asset in reversed(missing_pairs):
+        tag = str(release.get("tag_name") or "").strip()
+        if not tag:
+            continue
 
-        ipa_info = parse_ipa(str(ipa_path))
-        app_display_name = (sub.get("name") or "").strip() or ipa_info.display_name or slug
-        print(
-            f"    Parsed IPA: bundleId={ipa_info.bundle_id}, "
-            f"displayName={ipa_info.display_name}, "
-            f"shortVersion={ipa_info.short_version}, "
-            f"build={ipa_info.build_version}, "
-            f"minOS={ipa_info.min_os_version}, "
-            f"icon={ipa_info.icon_source or 'not-found'}"
+        version = sanitize_version(tag)
+        release_tag = sanitize_ref(f"{slug}_{version}")
+        asset_name = f"{release_tag}.ipa"
+        release_title_upstream = (release.get("name") or tag).strip()
+        release_notes = clean_release_notes(
+            release.get("body"),
+            fallback=f"{release_title_upstream} ({src_repo}@{tag})",
         )
+        release_date = (
+            release.get("published_at")
+            or release.get("created_at")
+            or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        )
+        upstream_url = release.get("html_url") or f"https://github.com/{src_repo}/releases/tag/{tag}"
 
-        # Save icon locally
-        ICONS_DIR.mkdir(parents=True, exist_ok=True)
-        icon_file = ICONS_DIR / f"{ipa_info.bundle_id}.png"
-        icon_bytes = ipa_info.icon_bytes
-        if icon_bytes is None and not icon_file.exists():
-            icon_bytes = fetch_itunes_icon(ipa_info.bundle_id)
-            if icon_bytes:
-                print(f"    Fetched fallback icon from iTunes API for {ipa_info.bundle_id}")
-        if icon_bytes:
-            icon_file.write_bytes(icon_bytes)
-            print(f"    Saved icon -> icons/{icon_file.name} ({len(icon_bytes)} bytes)")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ipa_path = Path(tmpdir) / asset_name
+            print(f"    [{tag}] Downloading {ipa_asset['name']} ({ipa_asset.get('size', 0)} bytes)...")
+            gh.download_file(ipa_asset["browser_download_url"], ipa_path)
 
-        if dry_run:
-            print(f"    [dry-run] Would publish release {release_tag} ({app_display_name} {version})")
-            return False
-
-        # Publish release in target repo (reuse if already created)
-        target_release = gh.get_release_by_tag(target_repo, release_tag)
-        if target_release is None:
-            release_body = (
-                f"{release_notes}\n\n"
-                f"---\n"
-                f"自动同步自 [{src_repo} ({tag})]({upstream_url})"
-            )
-            print(f"    Creating release '{release_tag}' ({app_display_name} {version})...")
-            target_release = gh.create_release(
-                target_repo,
-                tag=release_tag,
-                name=f"{app_display_name} {version}",
-                body=release_body,
+            ipa_info = parse_ipa(str(ipa_path))
+            app_display_name = (sub.get("name") or "").strip() or ipa_info.display_name or slug
+            print(
+                f"    [{tag}] Parsed IPA: bundleId={ipa_info.bundle_id}, "
+                f"displayName={ipa_info.display_name}, "
+                f"shortVersion={ipa_info.short_version}, "
+                f"build={ipa_info.build_version}, "
+                f"minOS={ipa_info.min_os_version}, "
+                f"icon={ipa_info.icon_source or 'not-found'}"
             )
 
-        existing_asset = next(
-            (a for a in target_release.get("assets", []) if a.get("name") == asset_name),
-            None,
-        )
-        if existing_asset is None:
-            print(f"    Uploading asset '{asset_name}'...")
-            uploaded = gh.upload_asset(target_release, ipa_path, asset_name)
-        else:
-            print(f"    Asset '{asset_name}' already exists on release '{release_tag}'.")
-            uploaded = existing_asset
+            app_meta = metadata["apps"].setdefault(repo_key, {"repo": src_repo, "versions": []})
+            existing_latest_date = max(
+                (v.get("date", "") for v in app_meta.get("versions", [])),
+                default="",
+            )
+            is_newest_version = not existing_latest_date or release_date >= existing_latest_date
 
-    download_url = uploaded["browser_download_url"]
-    asset_size = int(uploaded.get("size") or ipa_asset.get("size") or 0)
+            # Save icon locally (don't let older backfilled versions overwrite newer icon)
+            ICONS_DIR.mkdir(parents=True, exist_ok=True)
+            icon_file = ICONS_DIR / f"{ipa_info.bundle_id}.png"
+            if is_newest_version or not icon_file.exists():
+                icon_bytes = ipa_info.icon_bytes
+                if icon_bytes is None and not icon_file.exists():
+                    icon_bytes = fetch_itunes_icon(ipa_info.bundle_id)
+                    if icon_bytes:
+                        print(f"    [{tag}] Fetched fallback icon from iTunes API for {ipa_info.bundle_id}")
+                if icon_bytes:
+                    icon_file.write_bytes(icon_bytes)
+                    print(f"    [{tag}] Saved icon -> icons/{icon_file.name} ({len(icon_bytes)} bytes)")
 
-    app_meta = metadata["apps"].setdefault(repo_key, {"repo": src_repo, "versions": []})
-    app_meta["repo"] = src_repo
-    app_meta["bundleIdentifier"] = ipa_info.bundle_id
-    app_meta["ipaDisplayName"] = ipa_info.display_name
-    app_meta["defaultDeveloper"] = owner
-    if upstream_desc:
-        app_meta["defaultDescription"] = upstream_desc
-    if icon_file.exists():
-        app_meta["iconFile"] = f"icons/{icon_file.name}"
+            if dry_run:
+                print(f"    [dry-run] Would publish release {release_tag} ({app_display_name} {version})")
+                continue
 
-    version_entry = {
-        "version": version,
-        "buildVersion": ipa_info.build_version or version,
-        "date": release_date,
-        "localizedDescription": release_notes,
-        "downloadURL": download_url,
-        "size": asset_size,
-        "minOSVersion": ipa_info.min_os_version,
-        "releaseTag": release_tag,
-        "sourceTag": tag,
-        "sourceURL": upstream_url,
-    }
+            # Publish release in target repo (reuse if already created)
+            target_release = gh.get_release_by_tag(target_repo, release_tag)
+            if target_release is None:
+                release_body = (
+                    f"{release_notes}\n\n"
+                    f"---\n"
+                    f"自动同步自 [{src_repo} ({tag})]({upstream_url})"
+                )
+                print(f"    [{tag}] Creating release '{release_tag}' ({app_display_name} {version})...")
+                target_release = gh.create_release(
+                    target_repo,
+                    tag=release_tag,
+                    name=f"{app_display_name} {version}",
+                    body=release_body,
+                )
 
-    versions = [v for v in app_meta.get("versions", []) if v.get("releaseTag") != release_tag]
-    versions.insert(0, version_entry)
-    versions.sort(key=lambda x: x.get("date", ""), reverse=True)
-    app_meta["versions"] = versions
+            existing_asset = next(
+                (a for a in target_release.get("assets", []) if a.get("name") == asset_name),
+                None,
+            )
+            if existing_asset is None:
+                print(f"    [{tag}] Uploading asset '{asset_name}'...")
+                uploaded = gh.upload_asset(target_release, ipa_path, asset_name)
+            else:
+                print(f"    [{tag}] Asset '{asset_name}' already exists on release '{release_tag}'.")
+                uploaded = existing_asset
 
-    sub["last_tag"] = tag
-    print(f"    Done syncing {app_display_name} {version}")
-    return True
+        download_url = uploaded["browser_download_url"]
+        asset_size = int(uploaded.get("size") or ipa_asset.get("size") or 0)
+
+        app_meta["repo"] = src_repo
+        app_meta["defaultDeveloper"] = owner
+        if upstream_desc:
+            app_meta["defaultDescription"] = upstream_desc
+        if is_newest_version or not app_meta.get("bundleIdentifier"):
+            app_meta["bundleIdentifier"] = ipa_info.bundle_id
+            app_meta["ipaDisplayName"] = ipa_info.display_name
+            if icon_file.exists():
+                app_meta["iconFile"] = f"icons/{icon_file.name}"
+
+        version_entry = {
+            "version": version,
+            "buildVersion": ipa_info.build_version or version,
+            "date": release_date,
+            "localizedDescription": release_notes,
+            "downloadURL": download_url,
+            "size": asset_size,
+            "minOSVersion": ipa_info.min_os_version,
+            "releaseTag": release_tag,
+            "sourceTag": tag,
+            "sourceURL": upstream_url,
+        }
+
+        versions = [v for v in app_meta.get("versions", []) if v.get("releaseTag") != release_tag]
+        versions.insert(0, version_entry)
+        versions.sort(key=lambda x: x.get("date", ""), reverse=True)
+        app_meta["versions"] = versions
+        changed = True
+        print(f"    [{tag}] Done syncing {app_display_name} {version}")
+
+    if newest_tag:
+        sub["last_tag"] = newest_tag
+    return changed
 
 
 def build_apps_json(

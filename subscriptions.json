@@ -14,7 +14,7 @@
         {
             "repo": "bdvajstudio/javdb",
             "name": "JavDB",
-            "developer": "JavDB",
+            "developer": "bdvajstudio",
             "subtitle": "JavDB 官方客户端",
             "description": "",
             "asset_pattern": "\\.ipa$",
@@ -49,6 +49,19 @@
             "icon_url": "",
             "tint_color": "#C05A3B",
             "last_tag": "v0.18.1"
+        },
+        {
+            "repo": "uclort/Mori",
+            "name": "Mori",
+            "developer": "uclort",
+            "subtitle": "iOS 媒体下载工具",
+            "description": "",
+            "asset_pattern": "\\.ipa$",
+            "include_prerelease": false,
+            "max_versions": 10,
+            "icon_url": "",
+            "tint_color": "#34C759",
+            "last_tag": ""
         }
     ]
 }

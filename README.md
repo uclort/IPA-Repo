@@ -12,7 +12,7 @@
 
 ## 特性
 
-- **每 6 小时自动巡检 & 新增即抓**：GitHub Actions 通过 `0 */6 * * *` 定时检查 `subscriptions.json` 中的上游仓库；每次向 `subscriptions.json` 新增订阅源并推送后，也会立即触发自动抓取该订阅源最新包含 `.ipa` 的 Release。
+- **每 6 小时自动巡检 & 新增即抓**：GitHub Actions 通过 `0 */6 * * *` 定时检查 `subscriptions.json` 中的上游仓库；每次向 `subscriptions.json` 新增订阅源并推送后，也会立即触发自动抓取该订阅源最近最多 `max_versions`（默认 10）个包含 `.ipa` 的历史 Release。
 - **跳过无 IPA 的 Release**：若上游最新 Release 不含 `.ipa` 产物（如仅发布 Android/桌面端或产物尚未上传完成），脚本会自动向前查找最近一条包含 `.ipa` 的 Release，不会误跳过。
 - **自动搬运 IPA 与更新说明**：自动抓取并发布到本仓库 Releases，同时保留上游完整更新说明（Release Notes）、发布时间、文件大小与最低 iOS 版本（`minOSVersion`）。
 - **支持自定义软件名称**：每个订阅项均可独立配置 `name`、`developer`、`subtitle`、`description`、`icon_url`、`tint_color` 等展示信息；修改 `subscriptions.json` 推送后自动触发重生成。
