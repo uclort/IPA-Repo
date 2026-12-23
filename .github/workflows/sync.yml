@@ -1,0 +1,53 @@
+name: Sync IPA Repo
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # 每 6 小时检查一次上游 Releases
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "subscriptions.json"
+      - "scripts/**"
+      - "icons/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-ipa-repo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Sync upstream releases & build apps.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/sync.py
+
+      - name: Commit & push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subscriptions.json metadata.json apps.json index.html icons/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync IPA releases and update repo JSON"
+          git push origin HEAD:main

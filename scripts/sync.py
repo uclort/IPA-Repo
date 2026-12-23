@@ -1,0 +1,544 @@
+"""Sync upstream GitHub Releases IPA packages and generate AltStore/Feather/LCSign repo JSON."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Optional
+from urllib.parse import quote
+
+import requests
+
+from ipa_parser import parse_ipa
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SUBSCRIPTIONS_FILE = ROOT_DIR / "subscriptions.json"
+METADATA_FILE = ROOT_DIR / "metadata.json"
+APPS_JSON_FILE = ROOT_DIR / "apps.json"
+INDEX_HTML_FILE = ROOT_DIR / "index.html"
+ICONS_DIR = ROOT_DIR / "icons"
+
+GITHUB_API = "https://api.github.com"
+DEFAULT_MAX_VERSIONS = 10
+
+
+def sanitize_version(tag: str) -> str:
+    """Drop a leading 'v'/'V' when followed by a digit (e.g. v1.2.3 -> 1.2.3)."""
+    return re.sub(r"^[vV](?=\d)", "", tag.strip())
+
+
+def sanitize_ref(value: str) -> str:
+    """Keep release tags and asset names safe for Git refs & GitHub asset uploads."""
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", value).strip("-.")
+    return cleaned or "app"
+
+
+def make_slug(sub: dict[str, Any]) -> str:
+    """Produce a stable ASCII slug for release tags and IPA filenames."""
+    repo_name = sub["repo"].split("/")[-1]
+    preferred = sub.get("slug") or sub.get("name") or repo_name
+    # If preferred contains non-ASCII (e.g. Chinese), fall back to upstream repo name
+    if not preferred.isascii():
+        preferred = repo_name
+    return sanitize_ref(preferred)
+
+
+def clean_release_notes(body: Optional[str], fallback: str = "") -> str:
+    text = (body or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    return text if text else fallback
+
+
+class GitHubClient:
+    def __init__(self, token: Optional[str]) -> None:
+        self.session = requests.Session()
+        self.session.headers.update(
+            {
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "uclort-ipa-repo-sync",
+            }
+        )
+        if token:
+            self.session.headers["Authorization"] = f"Bearer {token}"
+
+    def get_json(self, url: str, params: Optional[dict[str, Any]] = None) -> Any:
+        resp = self.session.get(url, params=params, timeout=30)
+        resp.raise_for_status()
+        return resp.json()
+
+    def get_repo_info(self, repo: str) -> dict[str, Any]:
+        return self.get_json(f"{GITHUB_API}/repos/{repo}")
+
+    def find_latest_ipa_release(
+        self,
+        repo: str,
+        asset_pattern: str,
+        include_prerelease: bool = False,
+        max_pages: int = 3,
+    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]:
+        """Scan releases newest-first and return the newest release containing a matching IPA asset.
+
+        When include_prerelease is False, prefers the newest non-prerelease release with a
+        matching IPA; if none exists, falls back to the newest prerelease with a matching IPA.
+        """
+        regex = re.compile(asset_pattern, re.IGNORECASE)
+        fallback_pre: Optional[tuple[dict[str, Any], dict[str, Any]]] = None
+
+        for page in range(1, max_pages + 1):
+            releases = self.get_json(
+                f"{GITHUB_API}/repos/{repo}/releases",
+                params={"per_page": 30, "page": page},
+            )
+            if not releases:
+                break
+
+            for rel in releases:
+                if rel.get("draft"):
+                    continue
+                assets = rel.get("assets") or []
+                matched_asset = next(
+                    (a for a in assets if regex.search(a.get("name", ""))),
+                    None,
+                )
+                if not matched_asset:
+                    continue
+
+                if include_prerelease or not rel.get("prerelease"):
+                    return rel, matched_asset
+                if fallback_pre is None:
+                    fallback_pre = (rel, matched_asset)
+
+            if len(releases) < 30:
+                break
+
+        if fallback_pre is not None:
+            return fallback_pre
+        return None, None
+
+    def list_all_releases(self, repo: str) -> list[dict[str, Any]]:
+        results: list[dict[str, Any]] = []
+        page = 1
+        while True:
+            batch = self.get_json(
+                f"{GITHUB_API}/repos/{repo}/releases",
+                params={"per_page": 100, "page": page},
+            )
+            if not batch:
+                break
+            results.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
+        return results
+
+    def get_release_by_tag(self, repo: str, tag: str) -> Optional[dict[str, Any]]:
+        resp = self.session.get(
+            f"{GITHUB_API}/repos/{repo}/releases/tags/{quote(tag, safe='')}",
+            timeout=30,
+        )
+        if resp.status_code == 404:
+            return None
+        resp.raise_for_status()
+        return resp.json()
+
+    def create_release(self, repo: str, tag: str, name: str, body: str) -> dict[str, Any]:
+        resp = self.session.post(
+            f"{GITHUB_API}/repos/{repo}/releases",
+            json={
+                "tag_name": tag,
+                "name": name,
+                "body": body,
+                "draft": False,
+                "prerelease": False,
+            },
+            timeout=30,
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def upload_asset(self, release: dict[str, Any], file_path: Path, asset_name: str) -> dict[str, Any]:
+        upload_url = release["upload_url"].split("{", 1)[0]
+        with open(file_path, "rb") as fp:
+            resp = self.session.post(
+                upload_url,
+                params={"name": asset_name},
+                headers={"Content-Type": "application/octet-stream"},
+                data=fp,
+                timeout=300,
+            )
+        resp.raise_for_status()
+        return resp.json()
+
+    def download_file(self, url: str, dest: Path) -> None:
+        with requests.get(url, stream=True, timeout=180) as r:
+            r.raise_for_status()
+            with open(dest, "wb") as f:
+                for chunk in r.iter_content(chunk_size=1 << 20):
+                    if chunk:
+                        f.write(chunk)
+
+
+def fetch_itunes_icon(bundle_id: str) -> Optional[bytes]:
+    """Fallback: fetch 512px artwork from iTunes Search API if IPA has no root PNG icon."""
+    try:
+        resp = requests.get(
+            "https://itunes.apple.com/lookup",
+            params={"bundleId": bundle_id},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        results = resp.json().get("results") or []
+        if not results:
+            return None
+        art_url = results[0].get("artworkUrl512") or results[0].get("artworkUrl100")
+        if not art_url:
+            return None
+        img = requests.get(art_url, timeout=20)
+        img.raise_for_status()
+        return img.content
+    except Exception:
+        return None
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if path.exists():
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(path: Path, data: Any) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=4)
+        f.write("\n")
+
+
+def process_subscription(
+    gh: GitHubClient,
+    target_repo: str,
+    sub: dict[str, Any],
+    metadata: dict[str, Any],
+    dry_run: bool = False,
+) -> bool:
+    src_repo = sub["repo"]
+    print(f"==> Checking subscription: {src_repo}")
+
+    include_pre = bool(sub.get("include_prerelease", False))
+    pattern = sub.get("asset_pattern") or r"\.ipa$"
+    release, ipa_asset = gh.find_latest_ipa_release(
+        src_repo,
+        asset_pattern=pattern,
+        include_prerelease=include_pre,
+    )
+    if not release or not ipa_asset:
+        print(f"    No release containing asset matching /{pattern}/ found, skipped.")
+        return False
+
+    tag = str(release.get("tag_name") or "").strip()
+    if not tag:
+        print("    Empty tag_name, skipped.")
+        return False
+
+    repo_key = src_repo.lower()
+    existing_app = metadata.setdefault("apps", {}).get(repo_key, {})
+    existing_tags = {v.get("sourceTag") for v in existing_app.get("versions", [])}
+
+    if tag == sub.get("last_tag") and tag in existing_tags:
+        print(f"    Already up to date ({tag}), skipped.")
+        return False
+
+    version = sanitize_version(tag)
+    slug = make_slug(sub)
+    release_tag = sanitize_ref(f"{slug}_{version}")
+    asset_name = f"{release_tag}.ipa"
+
+    # Fetch upstream repo info for default description/owner
+    try:
+        src_repo_info = gh.get_repo_info(src_repo)
+    except Exception:
+        src_repo_info = {}
+
+    owner = src_repo.split("/")[0]
+    upstream_desc = (src_repo_info.get("description") or "").strip()
+    release_title_upstream = (release.get("name") or tag).strip()
+    release_notes = clean_release_notes(
+        release.get("body"),
+        fallback=f"{release_title_upstream} ({src_repo}@{tag})",
+    )
+    release_date = release.get("published_at") or release.get("created_at") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    upstream_url = release.get("html_url") or f"https://github.com/{src_repo}/releases/tag/{tag}"
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        ipa_path = Path(tmpdir) / asset_name
+        print(f"    Downloading {ipa_asset['name']} ({ipa_asset.get('size', 0)} bytes)...")
+        gh.download_file(ipa_asset["browser_download_url"], ipa_path)
+
+        ipa_info = parse_ipa(str(ipa_path))
+        app_display_name = (sub.get("name") or "").strip() or ipa_info.display_name or slug
+        print(
+            f"    Parsed IPA: bundleId={ipa_info.bundle_id}, "
+            f"displayName={ipa_info.display_name}, "
+            f"shortVersion={ipa_info.short_version}, "
+            f"build={ipa_info.build_version}, "
+            f"minOS={ipa_info.min_os_version}, "
+            f"icon={ipa_info.icon_source or 'not-found'}"
+        )
+
+        # Save icon locally
+        ICONS_DIR.mkdir(parents=True, exist_ok=True)
+        icon_file = ICONS_DIR / f"{ipa_info.bundle_id}.png"
+        icon_bytes = ipa_info.icon_bytes
+        if icon_bytes is None and not icon_file.exists():
+            icon_bytes = fetch_itunes_icon(ipa_info.bundle_id)
+            if icon_bytes:
+                print(f"    Fetched fallback icon from iTunes API for {ipa_info.bundle_id}")
+        if icon_bytes:
+            icon_file.write_bytes(icon_bytes)
+            print(f"    Saved icon -> icons/{icon_file.name} ({len(icon_bytes)} bytes)")
+
+        if dry_run:
+            print(f"    [dry-run] Would publish release {release_tag} ({app_display_name} {version})")
+            return False
+
+        # Publish release in target repo (reuse if already created)
+        target_release = gh.get_release_by_tag(target_repo, release_tag)
+        if target_release is None:
+            release_body = (
+                f"{release_notes}\n\n"
+                f"---\n"
+                f"自动同步自 [{src_repo} ({tag})]({upstream_url})"
+            )
+            print(f"    Creating release '{release_tag}' ({app_display_name} {version})...")
+            target_release = gh.create_release(
+                target_repo,
+                tag=release_tag,
+                name=f"{app_display_name} {version}",
+                body=release_body,
+            )
+
+        existing_asset = next(
+            (a for a in target_release.get("assets", []) if a.get("name") == asset_name),
+            None,
+        )
+        if existing_asset is None:
+            print(f"    Uploading asset '{asset_name}'...")
+            uploaded = gh.upload_asset(target_release, ipa_path, asset_name)
+        else:
+            print(f"    Asset '{asset_name}' already exists on release '{release_tag}'.")
+            uploaded = existing_asset
+
+    download_url = uploaded["browser_download_url"]
+    asset_size = int(uploaded.get("size") or ipa_asset.get("size") or 0)
+
+    app_meta = metadata["apps"].setdefault(repo_key, {"repo": src_repo, "versions": []})
+    app_meta["repo"] = src_repo
+    app_meta["bundleIdentifier"] = ipa_info.bundle_id
+    app_meta["ipaDisplayName"] = ipa_info.display_name
+    app_meta["defaultDeveloper"] = owner
+    if upstream_desc:
+        app_meta["defaultDescription"] = upstream_desc
+    if icon_file.exists():
+        app_meta["iconFile"] = f"icons/{icon_file.name}"
+
+    version_entry = {
+        "version": version,
+        "buildVersion": ipa_info.build_version or version,
+        "date": release_date,
+        "localizedDescription": release_notes,
+        "downloadURL": download_url,
+        "size": asset_size,
+        "minOSVersion": ipa_info.min_os_version,
+        "releaseTag": release_tag,
+        "sourceTag": tag,
+        "sourceURL": upstream_url,
+    }
+
+    versions = [v for v in app_meta.get("versions", []) if v.get("releaseTag") != release_tag]
+    versions.insert(0, version_entry)
+    versions.sort(key=lambda x: x.get("date", ""), reverse=True)
+    app_meta["versions"] = versions
+
+    sub["last_tag"] = tag
+    print(f"    Done syncing {app_display_name} {version}")
+    return True
+
+
+def build_apps_json(
+    gh: Optional[GitHubClient],
+    target_repo: str,
+    config: dict[str, Any],
+    metadata: dict[str, Any],
+    prune_deleted_releases: bool = True,
+) -> dict[str, Any]:
+    """Generate AltStore v2 / Feather / LCSign compatible apps.json."""
+    existing_release_tags: Optional[set[str]] = None
+    if prune_deleted_releases and gh is not None:
+        try:
+            releases = gh.list_all_releases(target_repo)
+            existing_release_tags = {
+                str(r.get("tag_name"))
+                for r in releases
+                if any(a.get("name", "").endswith(".ipa") for a in r.get("assets", []))
+            }
+        except Exception as e:
+            print(f"Warning: could not list target releases for pruning: {e}")
+
+    source_cfg = config.get("source", {})
+    default_branch = source_cfg.get("branch", "main")
+    raw_base = f"https://raw.githubusercontent.com/{target_repo}/{default_branch}"
+
+    apps_output: list[dict[str, Any]] = []
+    featured_apps: list[str] = []
+
+    for sub in config.get("subscriptions", []):
+        repo_key = sub["repo"].lower()
+        app_meta = metadata.get("apps", {}).get(repo_key)
+        if not app_meta:
+            continue
+
+        versions = list(app_meta.get("versions", []))
+        if existing_release_tags is not None:
+            versions = [
+                v for v in versions if not v.get("releaseTag") or v["releaseTag"] in existing_release_tags
+            ]
+            app_meta["versions"] = versions
+
+        if not versions:
+            continue
+
+        versions.sort(key=lambda x: x.get("date", ""), reverse=True)
+        max_versions = sub.get("max_versions", DEFAULT_MAX_VERSIONS)
+        if isinstance(max_versions, int) and max_versions > 0:
+            display_versions = versions[:max_versions]
+        else:
+            display_versions = versions
+
+        bundle_id = app_meta["bundleIdentifier"]
+        owner = sub["repo"].split("/")[0]
+        app_name = (
+            (sub.get("name") or "").strip()
+            or app_meta.get("ipaDisplayName")
+            or sub["repo"].split("/")[-1]
+        )
+        developer = (sub.get("developer") or "").strip() or app_meta.get("defaultDeveloper") or owner
+        subtitle = (sub.get("subtitle") or "").strip() or app_meta.get("defaultDescription") or f"Synced from {sub['repo']}"
+        description = (sub.get("description") or "").strip() or app_meta.get("defaultDescription") or subtitle
+
+        icon_url = (sub.get("icon_url") or "").strip()
+        if not icon_url:
+            icon_rel = app_meta.get("iconFile") or f"icons/{bundle_id}.png"
+            if (ROOT_DIR / icon_rel).exists():
+                icon_url = f"{raw_base}/{icon_rel}"
+            else:
+                icon_url = f"https://github.com/{owner}.png"
+
+        formatted_versions: list[dict[str, Any]] = []
+        for v in display_versions:
+            v_obj: dict[str, Any] = {
+                "version": v["version"],
+                "date": v["date"],
+                "localizedDescription": v.get("localizedDescription") or "",
+                "downloadURL": v["downloadURL"],
+                "size": int(v["size"]),
+            }
+            if v.get("buildVersion"):
+                v_obj["buildVersion"] = str(v["buildVersion"])
+            if v.get("minOSVersion"):
+                v_obj["minOSVersion"] = str(v["minOSVersion"])
+            formatted_versions.append(v_obj)
+
+        latest = formatted_versions[0]
+
+        app_entry: dict[str, Any] = {
+            "name": app_name,
+            "bundleIdentifier": bundle_id,
+            "bundleID": bundle_id,
+            "developerName": developer,
+            "subtitle": subtitle,
+            "localizedDescription": description,
+            "iconURL": icon_url,
+            "version": latest["version"],
+            "versionDate": latest["date"],
+            "versionDescription": latest["localizedDescription"],
+            "downloadURL": latest["downloadURL"],
+            "size": latest["size"],
+            "versions": formatted_versions,
+            "appPermissions": {
+                "entitlements": [],
+                "privacy": {},
+            },
+        }
+        if latest.get("minOSVersion"):
+            app_entry["minOSVersion"] = latest["minOSVersion"]
+        if (sub.get("tint_color") or "").strip():
+            app_entry["tintColor"] = sub["tint_color"].strip()
+        if sub.get("category"):
+            app_entry["category"] = sub["category"]
+
+        apps_output.append(app_entry)
+        if bundle_id not in featured_apps:
+            featured_apps.append(bundle_id)
+
+    repo_json: dict[str, Any] = {
+        "name": source_cfg.get("name", "IPA Repo"),
+        "identifier": source_cfg.get("identifier", f"com.{target_repo.replace('/', '.').lower()}"),
+        "subtitle": source_cfg.get("subtitle", ""),
+        "description": source_cfg.get("description", ""),
+        "iconURL": source_cfg.get("iconURL", ""),
+        "website": source_cfg.get("website", f"https://github.com/{target_repo}"),
+        "sourceURL": source_cfg.get("sourceURL", f"{raw_base}/apps.json"),
+        "tintColor": source_cfg.get("tintColor", "#007AFF"),
+        "featuredApps": featured_apps[:5],
+        "apps": apps_output,
+        "news": [],
+    }
+    return repo_json
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Sync upstream IPA releases and build repo JSON.")
+    parser.add_argument("-t", "--token", help="GitHub token (defaults to GITHUB_TOKEN env var)")
+    parser.add_argument(
+        "-r",
+        "--repo",
+        default=os.environ.get("GITHUB_REPOSITORY", "uclort/IPA-Repo"),
+        help="Target GitHub repo (owner/name)",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Parse upstream IPAs without creating releases")
+    parser.add_argument("--rebuild-only", action="store_true", help="Only rebuild apps.json from metadata.json")
+    args = parser.parse_args()
+
+    token = args.token or os.environ.get("GITHUB_TOKEN")
+    config = load_json(SUBSCRIPTIONS_FILE, {"source": {}, "subscriptions": []})
+    metadata = load_json(METADATA_FILE, {"apps": {}})
+
+    gh = GitHubClient(token)
+
+    if not args.rebuild_only:
+        for sub in config.get("subscriptions", []):
+            try:
+                process_subscription(gh, args.repo, sub, metadata, dry_run=args.dry_run)
+            except Exception as e:
+                print(f"    Error processing {sub.get('repo')}: {e}")
+
+    if args.dry_run:
+        print("Dry run finished; no JSON files modified.")
+        return
+
+    apps_json = build_apps_json(gh, args.repo, config, metadata, prune_deleted_releases=True)
+
+    save_json(SUBSCRIPTIONS_FILE, config)
+    save_json(METADATA_FILE, metadata)
+    save_json(APPS_JSON_FILE, apps_json)
+    shutil.copyfile(APPS_JSON_FILE, INDEX_HTML_FILE)
+    print(f"Generated apps.json with {len(apps_json['apps'])} app(s).")
+
+
+if __name__ == "__main__":
+    main()

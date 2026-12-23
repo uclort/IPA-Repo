@@ -1,0 +1,54 @@
+{
+    "source": {
+        "name": "Uclort IPA Repo",
+        "identifier": "com.uclort.ipa-repo",
+        "subtitle": "个人自用 iOS IPA 自动订阅源",
+        "description": "每 6 小时自动同步上游 GitHub Releases IPA，适用于 Feather、LCSign 等签名工具订阅。",
+        "iconURL": "https://github.com/uclort.png",
+        "website": "https://github.com/uclort/IPA-Repo",
+        "sourceURL": "https://uclort.github.io/IPA-Repo/apps.json",
+        "tintColor": "#007AFF",
+        "branch": "main"
+    },
+    "subscriptions": [
+        {
+            "repo": "bdvajstudio/javdb",
+            "name": "JavDB",
+            "developer": "JavDB",
+            "subtitle": "JavDB 官方客户端",
+            "description": "",
+            "asset_pattern": "\\.ipa$",
+            "include_prerelease": false,
+            "max_versions": 10,
+            "icon_url": "",
+            "tint_color": "#E81C79",
+            "last_tag": ""
+        },
+        {
+            "repo": "Aidoku/Aidoku",
+            "name": "Aidoku",
+            "developer": "Aidoku",
+            "subtitle": "开源免费 iOS 漫画阅读器",
+            "description": "",
+            "asset_pattern": "\\.ipa$",
+            "include_prerelease": false,
+            "max_versions": 10,
+            "icon_url": "",
+            "tint_color": "#FF2D55",
+            "last_tag": ""
+        },
+        {
+            "repo": "twobirdsfly/Hentai-Park",
+            "name": "HentaiPark",
+            "developer": "twobirdsfly",
+            "subtitle": "跨平台聚合内容客户端",
+            "description": "",
+            "asset_pattern": "\\.ipa$",
+            "include_prerelease": false,
+            "max_versions": 10,
+            "icon_url": "",
+            "tint_color": "#C05A3B",
+            "last_tag": ""
+        }
+    ]
+}
