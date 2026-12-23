@@ -16,6 +16,7 @@ from urllib.parse import quote
 import requests
 
 from ipa_parser import parse_ipa
+from translator import combine_with_translation, translate_to_zh_cn
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SUBSCRIPTIONS_FILE = ROOT_DIR / "subscriptions.json"
@@ -229,6 +230,38 @@ def save_json(path: Path, data: Any) -> None:
         f.write("\n")
 
 
+def ensure_version_translation(
+    version_entry: dict[str, Any],
+    auto_translate: bool = True,
+    label: str = "",
+) -> bool:
+    """Translate or convert version release notes once and cache result in metadata."""
+    if not auto_translate:
+        return False
+    if version_entry.get("translationChecked"):
+        return False
+
+    orig = (version_entry.get("localizedDescription") or "").strip()
+    if not orig:
+        version_entry["translatedDescription"] = ""
+        version_entry["translationChecked"] = True
+        return True
+
+    mode, translated = translate_to_zh_cn(orig)
+    prefix = f"    [{label}] " if label else "    "
+    if mode == "failed":
+        print(f"{prefix}Translation temporarily unavailable, keeping original text for now.")
+        return False
+
+    version_entry["translatedDescription"] = translated or ""
+    version_entry["translationChecked"] = True
+    if translated:
+        print(f"{prefix}Translated release notes ({mode} -> zh-CN, {len(translated)} chars).")
+    else:
+        print(f"{prefix}Release notes already contain Simplified Chinese or skipped.")
+    return True
+
+
 def process_subscription(
     gh: GitHubClient,
     target_repo: str,
@@ -296,6 +329,12 @@ def process_subscription(
             release.get("body"),
             fallback=f"{release_title_upstream} ({src_repo}@{tag})",
         )
+        auto_translate = bool(sub.get("auto_translate", True))
+        tmp_trans_holder: dict[str, Any] = {"localizedDescription": release_notes}
+        ensure_version_translation(tmp_trans_holder, auto_translate=auto_translate, label=tag)
+        combined_notes = combine_with_translation(
+            release_notes, tmp_trans_holder.get("translatedDescription")
+        )
         release_date = (
             release.get("published_at")
             or release.get("created_at")
@@ -352,7 +391,7 @@ def process_subscription(
             target_release = gh.get_release_by_tag(target_repo, release_tag)
             if target_release is None:
                 release_body = (
-                    f"{release_notes}\n\n"
+                    f"{combined_notes}\n\n"
                     f"---\n"
                     f"自动同步自 [{src_repo} ({tag})]({upstream_url})"
                 )
@@ -394,6 +433,8 @@ def process_subscription(
             "buildVersion": ipa_info.build_version or version,
             "date": release_date,
             "localizedDescription": release_notes,
+            "translatedDescription": tmp_trans_holder.get("translatedDescription", ""),
+            "translationChecked": bool(tmp_trans_holder.get("translationChecked", False)),
             "downloadURL": download_url,
             "size": asset_size,
             "minOSVersion": ipa_info.min_os_version,
@@ -485,18 +526,32 @@ def build_apps_json(
             else:
                 icon_url = f"https://github.com/{owner}.png"
 
+        auto_translate = bool(sub.get("auto_translate", source_cfg.get("auto_translate", True)))
         formatted_versions: list[dict[str, Any]] = []
         for v in display_versions:
+            ensure_version_translation(
+                v,
+                auto_translate=auto_translate,
+                label=f"{app_name} {v.get('version', '')}",
+            )
             raw_ver = str(v["version"])
             display_ver = (
                 f"{raw_ver} (Pre-release)"
                 if v.get("prerelease") and "pre-release" not in raw_ver.lower()
                 else raw_ver
             )
+            desc_text = (
+                combine_with_translation(
+                    v.get("localizedDescription") or "",
+                    v.get("translatedDescription"),
+                )
+                if auto_translate
+                else (v.get("localizedDescription") or "")
+            )
             v_obj: dict[str, Any] = {
                 "version": display_ver,
                 "date": v["date"],
-                "localizedDescription": v.get("localizedDescription") or "",
+                "localizedDescription": desc_text,
                 "downloadURL": v["downloadURL"],
                 "size": int(v["size"]),
             }
