@@ -63,6 +63,19 @@
             "icon_url": "",
             "tint_color": "#34C759",
             "last_tag": "4.9.0"
+        },
+        {
+            "repo": "81199000/GuoDuo",
+            "name": "果多",
+            "developer": "81199000",
+            "subtitle": "iOS 短剧视频播放客户端",
+            "description": "",
+            "asset_pattern": "\\.ipa$",
+            "include_prerelease": true,
+            "max_versions": 10,
+            "icon_url": "",
+            "tint_color": "#FF5E1A",
+            "last_tag": ""
         }
     ]
 }
