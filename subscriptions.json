@@ -63,7 +63,7 @@
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#34C759",
-            "last_tag": ""
+            "last_tag": "v4.9.0-swift"
         }
     ]
 }
