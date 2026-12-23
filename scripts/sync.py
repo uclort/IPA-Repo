@@ -438,6 +438,7 @@ def build_apps_json(
     source_cfg = config.get("source", {})
     default_branch = source_cfg.get("branch", "main")
     raw_base = f"https://raw.githubusercontent.com/{target_repo}/{default_branch}"
+    icon_base = (source_cfg.get("iconBaseURL") or raw_base).rstrip("/")
 
     apps_output: list[dict[str, Any]] = []
     featured_apps: list[str] = []
@@ -480,7 +481,7 @@ def build_apps_json(
         if not icon_url:
             icon_rel = app_meta.get("iconFile") or f"icons/{bundle_id}.png"
             if (ROOT_DIR / icon_rel).exists():
-                icon_url = f"{raw_base}/{icon_rel}"
+                icon_url = f"{icon_base}/{icon_rel}"
             else:
                 icon_url = f"https://github.com/{owner}.png"
 
@@ -510,15 +511,18 @@ def build_apps_json(
 
         app_entry: dict[str, Any] = {
             "name": app_name,
+            "realBundleID": bundle_id,
             "bundleIdentifier": bundle_id,
             "bundleID": bundle_id,
             "developerName": developer,
             "subtitle": subtitle,
             "localizedDescription": top_description,
+            "icon": icon_url,
             "iconURL": icon_url,
             "version": latest["version"],
             "versionDate": latest["date"],
             "versionDescription": latest["localizedDescription"],
+            "down": latest["downloadURL"],
             "downloadURL": latest["downloadURL"],
             "size": latest["size"],
             "versions": formatted_versions,
@@ -538,15 +542,22 @@ def build_apps_json(
         if bundle_id not in featured_apps:
             featured_apps.append(bundle_id)
 
+    repo_name = source_cfg.get("name", "IPA Repo")
+    repo_icon = source_cfg.get("iconURL", "")
     repo_json: dict[str, Any] = {
-        "name": source_cfg.get("name", "IPA Repo"),
+        "name": repo_name,
         "identifier": source_cfg.get("identifier", f"com.{target_repo.replace('/', '.').lower()}"),
         "subtitle": source_cfg.get("subtitle", ""),
         "description": source_cfg.get("description", ""),
-        "iconURL": source_cfg.get("iconURL", ""),
+        "iconURL": repo_icon,
+        "sourceicon": repo_icon,
         "website": source_cfg.get("website", f"https://github.com/{target_repo}"),
         "sourceURL": source_cfg.get("sourceURL", f"{raw_base}/apps.json"),
         "tintColor": source_cfg.get("tintColor", "#007AFF"),
+        "META": {
+            "repoName": repo_name,
+            "repoIcon": repo_icon,
+        },
         "featuredApps": featured_apps[:5],
         "apps": apps_output,
         "news": [],
