@@ -32,7 +32,18 @@ CODE_BLOCK_RE = re.compile(r"```[\s\S]*?```")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
-TRANSLATION_MARKER = "简体中文："
+TRANSLATION_MARKER = "### 更新内容"
+WHATS_CHANGED_HEADING_RE = re.compile(
+    r"^\s*#{1,4}\s*(?:what'?s\s+changed|changes|changelog|release\s+notes)\b",
+    re.IGNORECASE,
+)
+ZH_SECTION_HEADING_RE = re.compile(
+    r"(?m)^\s*#{1,4}\s*(?:.*中文|更新内容|更新日志|更新说明)\b"
+)
+REDUNDANT_ZH_HEADING_RE = re.compile(
+    r"^\s*#{1,4}\s*(?:更新内容|更新日志|更新说明|变更内容|发生了什么变化|有什么变化|更改内容|简体中文)\s*:?\s*\n+",
+    re.IGNORECASE,
+)
 
 
 def _strip_non_prose(text: str) -> str:
@@ -54,7 +65,7 @@ def classify_text(text: str) -> str:
     """
     if not text or not text.strip():
         return "skip"
-    if TRANSLATION_MARKER in text:
+    if re.search(r"(?m)^\s*(?:简体中文：|###\s*更新内容\s*$)", text):
         return "skip"
 
     prose = _strip_non_prose(text)
@@ -72,8 +83,8 @@ def classify_text(text: str) -> str:
     if total_letters < 6:
         return "skip"
 
-    # Explicit bilingual Chinese heading check (e.g. "## 中文", "### 中文更新")
-    has_zh_section = bool(re.search(r"(?m)^\s*#{1,4}\s*.*中文", text))
+    # Explicit bilingual Chinese heading check (e.g. "## 中文", "### 更新内容")
+    has_zh_section = bool(ZH_SECTION_HEADING_RE.search(text))
 
     # Japanese detection: significant kana presence without an explicit Chinese section
     if kana_count >= 5 and not has_zh_section:
@@ -248,12 +259,46 @@ def translate_to_zh_cn(text: str) -> tuple[str, Optional[str]]:
     return "foreign", restored
 
 
-def combine_with_translation(original: str, translated: Optional[str]) -> str:
-    """Place Simplified Chinese first, followed by a symmetric divider and the original text."""
+def _is_predominantly_cjk(text: str) -> bool:
+    prose = _strip_non_prose(text)
+    cjk = len(CJK_RE.findall(prose))
+    latin = len(LATIN_RE.findall(prose))
+    return cjk > 0 and cjk >= latin
+
+
+def combine_with_translation(
+    original: str,
+    translated: Optional[str],
+    mode: Optional[str] = None,
+) -> str:
+    """Format bilingual release notes with Simplified Chinese first and symmetric `---` divider.
+
+    Follows Mori's release notes style:
+    - Chinese section: `### 更新内容`
+    - Symmetric divider: `\\n\\n---\\n\\n`
+    - Original section: `### What's Changed` for English/foreign notes (avoiding duplicate
+      headings if already present), or `### 原文` for Traditional Chinese notes.
+    """
     orig = (original or "").strip()
     trans = (translated or "").strip()
     if not trans or trans == orig:
         return orig
-    if TRANSLATION_MARKER in orig:
+    if ZH_SECTION_HEADING_RE.search(orig):
         return orig
-    return f"{TRANSLATION_MARKER}\n{trans}\n\n---\n\n原文：\n{orig}"
+
+    # Strip redundant leading translated heading if the original began with "What's Changed"
+    trans_body = REDUNDANT_ZH_HEADING_RE.sub("", trans).strip()
+    zh_section = f"{TRANSLATION_MARKER}\n\n{trans_body}"
+
+    is_trad_or_cjk = mode == "traditional" or _is_predominantly_cjk(orig)
+    if WHATS_CHANGED_HEADING_RE.match(orig):
+        orig_section = orig
+    elif is_trad_or_cjk:
+        if re.match(r"^\s*#{1,4}\s+", orig):
+            orig_section = orig
+        else:
+            orig_section = f"### 原文\n\n{orig}"
+    else:
+        orig_section = f"### What's Changed\n\n{orig}"
+
+    return f"{zh_section}\n\n---\n\n{orig_section}"

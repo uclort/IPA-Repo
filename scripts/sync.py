@@ -254,6 +254,7 @@ def ensure_version_translation(
         return False
 
     version_entry["translatedDescription"] = translated or ""
+    version_entry["translationMode"] = mode
     version_entry["translationChecked"] = True
     if translated:
         print(f"{prefix}Translated release notes ({mode} -> zh-CN, {len(translated)} chars).")
@@ -333,7 +334,9 @@ def process_subscription(
         tmp_trans_holder: dict[str, Any] = {"localizedDescription": release_notes}
         ensure_version_translation(tmp_trans_holder, auto_translate=auto_translate, label=tag)
         combined_notes = combine_with_translation(
-            release_notes, tmp_trans_holder.get("translatedDescription")
+            release_notes,
+            tmp_trans_holder.get("translatedDescription"),
+            mode=tmp_trans_holder.get("translationMode"),
         )
         release_date = (
             release.get("published_at")
@@ -434,6 +437,7 @@ def process_subscription(
             "date": release_date,
             "localizedDescription": release_notes,
             "translatedDescription": tmp_trans_holder.get("translatedDescription", ""),
+            "translationMode": tmp_trans_holder.get("translationMode", ""),
             "translationChecked": bool(tmp_trans_holder.get("translationChecked", False)),
             "downloadURL": download_url,
             "size": asset_size,
@@ -544,6 +548,7 @@ def build_apps_json(
                 combine_with_translation(
                     v.get("localizedDescription") or "",
                     v.get("translatedDescription"),
+                    mode=v.get("translationMode"),
                 )
                 if auto_translate
                 else (v.get("localizedDescription") or "")
