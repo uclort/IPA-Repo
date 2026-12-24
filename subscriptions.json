@@ -49,7 +49,7 @@
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#C05A3B",
-            "last_tag": "v0.18.1"
+            "last_tag": "v0.18.2"
         },
         {
             "repo": "uclort/Mori",
@@ -75,7 +75,7 @@
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#FF5E1A",
-            "last_tag": "v2.0"
+            "last_tag": "v2.1"
         }
     ]
 }
