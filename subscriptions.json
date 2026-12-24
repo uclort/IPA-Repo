@@ -76,6 +76,19 @@
             "icon_url": "",
             "tint_color": "#FF5E1A",
             "last_tag": "v2.0"
+        },
+        {
+            "repo": "ThanatosXingYu/HGhub",
+            "name": "HGhub",
+            "developer": "ThanatosXingYu",
+            "subtitle": "黄果短剧客户端",
+            "description": "",
+            "asset_pattern": "\\.ipa$",
+            "include_prerelease": true,
+            "max_versions": 10,
+            "icon_url": "",
+            "tint_color": "#FF4D6A",
+            "last_tag": ""
         }
     ]
 }
