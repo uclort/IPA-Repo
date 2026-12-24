@@ -29,9 +29,14 @@ GITHUB_API = "https://api.github.com"
 DEFAULT_MAX_VERSIONS = 10
 
 
-def sanitize_version(tag: str) -> str:
-    """Drop a leading 'v'/'V' when followed by a digit (e.g. v1.2.3 -> 1.2.3)."""
-    return re.sub(r"^[vV](?=\d)", "", tag.strip())
+def sanitize_version(tag: str, strip_regex: Optional[str] = None) -> str:
+    """Drop a leading 'v'/'V' when followed by a digit, and optionally strip a tag suffix/pattern."""
+    ver = re.sub(r"^[vV](?=\d)", "", tag.strip())
+    if strip_regex:
+        cleaned = re.sub(strip_regex, "", ver, flags=re.IGNORECASE).strip("-._ ")
+        if cleaned:
+            ver = cleaned
+    return ver
 
 
 def sanitize_ref(value: str) -> str:
@@ -323,7 +328,7 @@ def process_subscription(
         if not tag:
             continue
 
-        version = sanitize_version(tag)
+        version = sanitize_version(tag, strip_regex=sub.get("version_strip_regex"))
         is_prerelease = bool(release.get("prerelease", False))
         release_tag = sanitize_ref(f"{slug}_{version}")
         asset_name = f"{release_tag}.ipa"

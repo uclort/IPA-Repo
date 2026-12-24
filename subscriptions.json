@@ -84,11 +84,12 @@
             "subtitle": "黄果短剧客户端",
             "description": "",
             "asset_pattern": "\\.ipa$",
+            "version_strip_regex": "-ios$",
             "include_prerelease": true,
             "max_versions": 10,
             "icon_url": "",
             "tint_color": "#FF4D6A",
-            "last_tag": "v1.2.1-ios"
+            "last_tag": ""
         }
     ]
 }
