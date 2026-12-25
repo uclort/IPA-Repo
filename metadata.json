@@ -603,6 +603,23 @@
             "repo": "81199000/GuoDuo",
             "versions": [
                 {
+                    "version": "2.2",
+                    "buildVersion": "60",
+                    "date": "2026-12-25T12:05:24Z",
+                    "localizedDescription": "# 果多 2.2 · 壁纸广场新界面 · 默认清晰度和倍速\n\n## 壁纸广场\n- 换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 横屏、竖屏都收，可以按横竖筛选；不连电视也能逛\n- 抖音作品显示原作者和原链接，可以复制；作者开放下载的才能分享\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n## 播放和设置\n- 设置里新增默认清晰度、默认倍速、铺满全屏\n- 「更多」里的清晰度、倍速、弹幕、定时关闭、投到电视，直接在气泡里选\n\n## 修复\n- 点榜单里的剧不再弹回榜单；筛选页和排行榜点剧直接进详情\n- 删掉的观看记录不再回来\n- 片源放不出来时自动换一路重试\n\n## 使用前要知道\n- 旧版不能再往壁纸广场分享抖音作品，更新到这一版就可以\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+                    "translatedDescription": "",
+                    "translationMode": "skip",
+                    "translationEngine": "",
+                    "translationChecked": true,
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/GuoDuo_2.2/GuoDuo_2.2.ipa",
+                    "size": 16519079,
+                    "minOSVersion": "18.4",
+                    "prerelease": false,
+                    "releaseTag": "GuoDuo_2.2",
+                    "sourceTag": "v2.2",
+                    "sourceURL": "https://github.com/81199000/GuoDuo/releases/tag/v2.2"
+                },
+                {
                     "version": "2.1",
                     "buildVersion": "59",
                     "date": "2026-12-24T15:38:25Z",
@@ -794,7 +811,7 @@
             "bundleIdentifier": "me.rrmm.hongguo",
             "ipaDisplayName": "果多",
             "iconFile": "icons/me.rrmm.hongguo.png",
-            "lastUpdatedAt": "2026-12-24T22:36:13Z"
+            "lastUpdatedAt": "2026-12-25T13:19:55Z"
         }
     }
 }
