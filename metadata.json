@@ -298,6 +298,23 @@
             "repo": "twobirdsfly/Hentai-Park",
             "versions": [
                 {
+                    "version": "0.18.5",
+                    "buildVersion": "103",
+                    "date": "2026-12-27T10:14:04Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n\n- Windows 小说阅读器新增双栏分页，左右两页连续排版，调整窗口大小后会重新分页并保留阅读位置。\n- Android 12 及以上版本可在外观设置中选择跟随系统强调色。Android 11 及以上版本可用生物识别或设备凭据解锁应用。\n- Web 端可按 Ctrl+K、⌘K 或斜杠键聚焦搜索框。\n- Android、Apple、Windows 和 Linux 可在网络设置中手动填写 HTTP 代理，留空则跟随系统。Windows 和 Linux 需要重启应用才能生效。\n\n### 改进\n\n- Android 应用内更新支持断点续传，网络中断后会自动重试。下载失败时会提示检查网络、存储空间或安装包。\n- 再次打开书库或发现页时，已缓存的封面更容易复用。浏览发现页时，后续内容会接着已加载的位置显示。\n- iPhone 各标签页分别保留导航路径，iPad 和 macOS 宽屏支持分栏设置。macOS 新增独立设置窗口和搜索、刷新快捷键。\n- Windows 可用标签页切换工作区。Linux 改进了侧栏导航、主题跟随和下载列表。手机和桌面 Web 现在共用一套主题配色。\n- Android 手机上多选收藏或下载后，批量操作会显示在屏幕底部。\n\n### 修复\n\n- 修复了 Web 与原生端互相恢复备份时，音视频播放进度和小说阅读位置可能出错的问题。已导入的错误进度不会自动更正。\n- 迁移收藏时会区分卷号和小数章节号，找不到唯一匹配的章节时保留原收藏。\n- 修复了 Windows 小说双栏自动翻页速度不准确、提前标记已读的问题。\n- Web 酒馆重新生成回答时，连接中断会保留原回答和已收到的片段。保存失败后可以重试。\n- 修复了 Android 平板切换设置时可能丢失草稿、Apple 端历史记录删除确认范围不准确的问题。\n- 删除下载时如果应用意外退出，下次启动会继续处理未完成的删除任务。Windows 和 Linux 可单独重试失败的任务。\n\n### 插件更新\n\n- 绅士漫画 0.0.11 修复了部分漫画只能阅读前三页的问题。\n\n- 红迪 0.0.18 支持粘贴 /r/社区名/ 订阅社区，与完整链接共用同一条订阅。\n- SpankBang 0.0.17 和 Hentai ASMR 0.0.7 默认展示热门内容。FC2 0.0.15 移除了原站已取消的类型筛选。\n- Gamcore 0.0.4 和每日大赛 0.0.17 改进了站内搜索。RisuRealm 0.0.8 能识别没有匹配结果的搜索页。谷歌智能镜头 0.0.15 会跳过已失效的出处链接。\n- PixiBB 0.0.13 在个别作品加载失败时仍可显示同页其他作品。PornPics 0.0.14 和 Lush Stories 0.0.11 改进了页面加载。\n- 91视频 0.0.19 改进了评论读取和登录提示。Pornhub 0.0.18 修复了无评论时的报错。xHamster 0.0.5 支持更多视频的直接播放。\n\n## English\n\n### New\n\n- The Windows novel reader can now show two consecutive pages side by side. Resizing the window repaginates the text and keeps your place.\n- Android 12 and later can use the system accent color. On Android 11 and later, you can unlock the app with biometrics or your device credentials.\n- On the web, press Ctrl+K, ⌘K or the slash key to focus the search field.\n- Android, Apple, Windows and Linux now let you set an HTTP proxy in network settings. Leave it blank to use the system proxy. Restart the app on Windows and Linux to apply changes.\n\n### Improvements\n\n- Android can resume interrupted app updates and retries network failures automatically. Error messages now distinguish connection, storage and package issues.\n- The library and Discover reuse cached covers more often when you return. Discover continues loading from where the previous results ended.\n- Each iPhone tab keeps its own navigation history. Settings use a split view on larger iPad and Mac screens. macOS also adds a separate Settings window and shortcuts for search and refresh.\n- Windows now uses tabs to switch workspaces. Linux improves sidebar navigation, system theme support and the downloads list. Mobile and desktop web browsers now share the same color palette.\n- On Android phones, batch actions appear at the bottom of the screen when you select favorites or downloads.\n\n### Fixes\n\n- Fixed playback and novel reading positions when restoring backups between web and native apps. Previously imported positions are not corrected automatically.\n- Moving favorites now accounts for volume numbers and decimal chapter numbers. The original favorite is kept when there is no unique chapter match.\n- Fixed automatic page turn speed and premature read marks in the Windows two-column novel reader.\n- When regenerating a Tavern reply on the web, a dropped connection now preserves the original reply and any new text received. You can retry a failed save.\n- Fixed lost settings drafts on Android tablets and incorrect deletion confirmation scopes in Apple history.\n- If the app closes unexpectedly while deleting downloads, it resumes the unfinished work at startup. Windows and Linux also let you retry individual failed deletions.\n\n### Plugin updates\n\n- WNACG 0.0.11 fixes an issue where only the first three pages of some comics were available.\n\n- Reddit 0.0.18 accepts /r/community/ paths for subscriptions and treats them as the same community as the full URL.\n- SpankBang 0.0.17 and Hentai ASMR 0.0.7 now open on popular content. FC2 0.0.15 removes a type filter that the site no longer offers.\n- Gamcore 0.0.4 and Meiri Dasai 0.0.17 improve site search. RisuRealm 0.0.8 recognizes empty search results. Google Lens 0.0.15 skips expired source links.\n- PixiBB 0.0.13 keeps other works on the page visible when individual entries fail to load. PornPics 0.0.14 and Lush Stories 0.0.11 improve page loading.\n- 91Video 0.0.19 improves comment loading and sign-in prompts. Pornhub 0.0.18 fixes an error on videos with no comments. xHamster 0.0.5 supports direct playback for more videos.",
+                    "translatedDescription": "",
+                    "translationMode": "skip",
+                    "translationEngine": "",
+                    "translationChecked": true,
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.18.5/HentaiPark_0.18.5.ipa",
+                    "size": 21642850,
+                    "minOSVersion": "15.0",
+                    "prerelease": false,
+                    "releaseTag": "HentaiPark_0.18.5",
+                    "sourceTag": "v0.18.5",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.18.5"
+                },
+                {
                     "version": "0.18.4",
                     "buildVersion": "102",
                     "date": "2026-12-26T21:14:34Z",
@@ -603,7 +620,7 @@
             "defaultDeveloper": "twobirdsfly",
             "defaultDescription": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
             "iconFile": "icons/com.hentaipark.hentaiPark.png",
-            "lastUpdatedAt": "2026-12-26T21:32:11Z"
+            "lastUpdatedAt": "2026-12-27T12:51:17Z"
         },
         "uclort/mori": {
             "repo": "uclort/Mori",
@@ -636,6 +653,23 @@
         "81199000/guoduo": {
             "repo": "81199000/GuoDuo",
             "versions": [
+                {
+                    "version": "2.3",
+                    "buildVersion": "61",
+                    "date": "2026-12-27T08:36:23Z",
+                    "localizedDescription": "# 果多 2.3 · 演职员主页 · 关注作者 · 左侧弹幕\n\n## 详情页\n- 新增演职员表，点演员或 AI 剧角色，看个人主页和全部作品\n- 新增作者主页；作者、演员、角色都能直接关注（需登录）\n- 看过的集变成浅灰色\n\n## 弹幕\n- 横屏看竖屏剧时，弹幕放在画面左侧，不挡画面；也可以改回横飞\n- 「透明度」改叫「不透明度」\n\n## 修复\n- 「继续观看」按观看时间排序，看完退回来停在刚看的那部\n- 手动横屏后，切出去再回来不会转回竖屏\n- 画中画按钮不再失灵\n- 详情里换季后点集，能正常换季播放\n- 推荐里滑回同一部剧时，播放页会正常重建\n- 未登录时，点头像和说明文字也能登录\n- Duo 内屏出现定位箭头时，进度圈仍贴合时间和信号\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+                    "translatedDescription": "",
+                    "translationMode": "skip",
+                    "translationEngine": "",
+                    "translationChecked": true,
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/GuoDuo_2.3/GuoDuo_2.3.ipa",
+                    "size": 16661124,
+                    "minOSVersion": "18.4",
+                    "prerelease": false,
+                    "releaseTag": "GuoDuo_2.3",
+                    "sourceTag": "v2.3",
+                    "sourceURL": "https://github.com/81199000/GuoDuo/releases/tag/v2.3"
+                },
                 {
                     "version": "2.2",
                     "buildVersion": "60",
@@ -845,7 +879,8 @@
             "bundleIdentifier": "me.rrmm.hongguo",
             "ipaDisplayName": "果多",
             "iconFile": "icons/me.rrmm.hongguo.png",
-            "lastUpdatedAt": "2026-12-25T13:19:55Z"
+            "lastUpdatedAt": "2026-12-27T12:51:20Z",
+            "defaultDescription": "果多：红果短剧第三方客户端，原生 SwiftUI，适配 iPhone、iPhone Duo 折叠屏和 iPad"
         }
     }
 }
