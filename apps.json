@@ -13,13 +13,110 @@
         "repoIcon": "https://uclort.github.io/IPA-Repo/icons/repo.png"
     },
     "featuredApps": [
+        "com.javdb6.com",
         "com.hentaipark.hentaiPark",
         "me.rrmm.hongguo",
         "com.mori.downloader",
-        "com.javdb6.com",
         "app.aidoku.Aidoku"
     ],
     "apps": [
+        {
+            "name": "JavDB",
+            "realBundleID": "com.javdb6.com",
+            "bundleIdentifier": "com.javdb6.com",
+            "bundleID": "com.javdb6.com",
+            "developerName": "bdvajstudio",
+            "subtitle": "JavDB 官方客户端",
+            "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- TOP250 榜单新增「VR」和「LTX破解」两个分类\n- 影片列表新增「含LTX磁链」标识，方便快速识别带 LTX 破解磁链的影片\n- 新增磁链提交功能，并在「我的」中新增「我的磁链提交」查看审核记录\n- 影片详情页增加「想看破解版」按钮 和「我的-求LTX破解」页面，可收到LTX资源上线红点通知。\n- 短评互动体验优化：\n  - 支持直接点击短评中的番号跳转搜索\n  - 支持点击短评中的磁链、ED2K 链接，弹出操作菜单快捷复制或打开\n- 详情页、清单、收藏、看过 / 想看等多个页面顶部栏补充快捷搜索入口\n- 支付与订单体验优化\n- 其他性能和内存占用优化以及 BUG 修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n- TOP250 榜單新增「VR」和「LTX破解」兩個分類\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\n- 短評互動體驗優化：\n  - 支持直接點擊短評中的番號跳轉搜索\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\n- 支付與訂單體驗優化\n- 其他性能和內存佔用優化以及 BUG 修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。",
+            "icon": "https://uclort.github.io/IPA-Repo/icons/com.javdb6.com.png",
+            "iconURL": "https://uclort.github.io/IPA-Repo/icons/com.javdb6.com.png",
+            "version": "1.9.47",
+            "versionDate": "2026-12-28T07:55:11Z",
+            "versionDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- TOP250 榜单新增「VR」和「LTX破解」两个分类\n- 影片列表新增「含LTX磁链」标识，方便快速识别带 LTX 破解磁链的影片\n- 新增磁链提交功能，并在「我的」中新增「我的磁链提交」查看审核记录\n- 影片详情页增加「想看破解版」按钮 和「我的-求LTX破解」页面，可收到LTX资源上线红点通知。\n- 短评互动体验优化：\n  - 支持直接点击短评中的番号跳转搜索\n  - 支持点击短评中的磁链、ED2K 链接，弹出操作菜单快捷复制或打开\n- 详情页、清单、收藏、看过 / 想看等多个页面顶部栏补充快捷搜索入口\n- 支付与订单体验优化\n- 其他性能和内存占用优化以及 BUG 修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n- TOP250 榜單新增「VR」和「LTX破解」兩個分類\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\n- 短評互動體驗優化：\n  - 支持直接點擊短評中的番號跳轉搜索\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\n- 支付與訂單體驗優化\n- 其他性能和內存佔用優化以及 BUG 修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。",
+            "down": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.47/JavDB_1.9.47.ipa",
+            "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.47/JavDB_1.9.47.ipa",
+            "size": 14786667,
+            "versions": [
+                {
+                    "version": "1.9.47",
+                    "date": "2026-12-28T07:55:11Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- TOP250 榜单新增「VR」和「LTX破解」两个分类\n- 影片列表新增「含LTX磁链」标识，方便快速识别带 LTX 破解磁链的影片\n- 新增磁链提交功能，并在「我的」中新增「我的磁链提交」查看审核记录\n- 影片详情页增加「想看破解版」按钮 和「我的-求LTX破解」页面，可收到LTX资源上线红点通知。\n- 短评互动体验优化：\n  - 支持直接点击短评中的番号跳转搜索\n  - 支持点击短评中的磁链、ED2K 链接，弹出操作菜单快捷复制或打开\n- 详情页、清单、收藏、看过 / 想看等多个页面顶部栏补充快捷搜索入口\n- 支付与订单体验优化\n- 其他性能和内存占用优化以及 BUG 修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n- TOP250 榜單新增「VR」和「LTX破解」兩個分類\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\n- 短評互動體驗優化：\n  - 支持直接點擊短評中的番號跳轉搜索\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\n- 支付與訂單體驗優化\n- 其他性能和內存佔用優化以及 BUG 修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.47/JavDB_1.9.47.ipa",
+                    "size": 14786667,
+                    "buildVersion": "1.9.47",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.46",
+                    "date": "2026-12-22T11:09:02Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1. 图片线路切换与加载失败提示：网络设置新增「图片线路」切换选项（支持国际 CDN）\n2. 影评分享卡片支持使用原标题\n3. 「最近浏览」、「想看／看过」、收藏的演员／片商／系列／导演／番号、关注标签、离线下载全面支持多选与批量删除\n4. 影片详情页磁力列表新增「全部／磁力／ED2K」类型筛选与排序菜单（记住排序偏好）\n5. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\n2. 影評分享卡片支持使用原標題\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\n5. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.46/JavDB_1.9.46.ipa",
+                    "size": 14724142,
+                    "buildVersion": "1.9.46",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.44",
+                    "date": "2026-12-10T01:11:41Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1. 影片分享卡片：影片详情页右上选单可生成影片卡片，多款模板可选，一键保存到相册\n2. 短评卡片：各短评列表都能把短评生成卡片保存分享\n3. 清单详情页支援「批量移除」影片\n4. 近期浏览支援多选移除\n5. 磁链列表新增排序（日期、文件大小、文件数），会记住上次的选择\n6. 找磁链结果选单新增「使用Pikpak打开」\n7. 影片标题后的「[翻译]」回来了，可在「我的」设定里选择 Bing、Google 或百度翻译；长按标题可整段选取\n8. 启动公告可选「30 天内不再提醒」，首页新增「公告」按钮，更新提示中也能查看公告取得最新网址\n9. 关于页显示其他可用网址\n10. 看短评分页内容优化\n11. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\n3. 清單詳情頁支援「批量移除」影片\n4. 近期瀏覽支援多選移除\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\n6. 找磁鏈結果選單新增「使用Pikpak打開」\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\n9. 關於頁顯示其他可用網址\n10. 看短評分頁內容優化\n11. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.44/JavDB_1.9.44.ipa",
+                    "size": 14682731,
+                    "buildVersion": "1.9.44",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.43",
+                    "date": "2026-12-01T05:10:57Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- 影片封面增加破解可播放标签\n- 「最新」页在「全部」和「有码」分类下，筛选列新增「LTX磁链」和「LTX可播放」\n- 类别筛选新增「可播放(破解)」\n- 修正 1.9.42 长按输入框时整个画面变空白、没办法贴上的问题。\n- 修正部分旧机型影片离线下载后合并失败、或合并后声音中断的问题（Android）。\n- 修正部分 Android 10 机型（如 Redmi 联发科机种）影片完全无法播放的问题。\n- 修正 iPhone 横向全萤幕播放时，底部控制列离边缘太远、进度条下方露出一条没变暗的画面的问题。\n- 其他优化和修正。\n\n⚠️ Android 版系统要求： Android 12+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装。\n\n---\n\n### 原文\n\n- 影片封面增加破解可播放標籤\n- 「最新」頁在「全部」和「有碼」分類下，篩選列新增「LTX磁鏈」和「LTX可播放」\n- 類別篩選新增「可播放(破解)」\n- 修正 1.9.42 長按輸入框時整個畫面變空白、沒辦法貼上的問題。\n- 修正部分舊機型影片離線下載後合併失敗、或合併後聲音中斷的問題（Android）。\n- 修正部分 Android 10 機型（如 Redmi 聯發科機種）影片完全無法播放的問題。\n- 修正 iPhone 橫向全螢幕播放時，底部控制列離邊緣太遠、進度條下方露出一條沒變暗的畫面的問題。\n- 其他優化和修正。\n\n⚠️ Android 版系統要求： Android 12+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.43/JavDB_1.9.43.ipa",
+                    "size": 14525898,
+                    "buildVersion": "1.9.43",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.42",
+                    "date": "2026-11-29T01:54:45Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- 支持 Android 10 和 11\n- 「看短评」页恢复「上周热评」「上月热评」\n- 优化界面表现\n- 修复部分片源离线下载合并失败的问题。\n- 修复Android 指纹解锁问题。\n\n⚠️ Android 版系统要求 Android 10+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装\n\n---\n\n### 原文\n\n- 支持 Android 10 和 11\n- 「看短評」页恢复「上周热评」「上月热评」\n- 优化界面表现\n- 修复部分片源离线下载合并失败的问题。\n- 修复Android 指纹解锁问题。\n\n⚠️ Android 版系統要求 Android 10+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.42/JavDB_1.9.42.ipa",
+                    "size": 14526645,
+                    "buildVersion": "1.9.42",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.41",
+                    "date": "2026-11-21T11:48:21Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- 修正离线下载闪退问题\n- 离线影片支援系统分享\n- 汇出的影片档名改为「番号_下载完成日期」，方便辨认与整理\n\n⚠️ Android 版系统要求 Android 12+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装\n\n---\n\n### 原文\n\n- 修正離線下載閃退問題\n- 離線影片支援系統分享\n- 匯出的影片檔名改為「番號_下載完成日期」，方便辨認與整理\n\n⚠️ Android 版系統要求 Android 12+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.41/JavDB_1.9.41.ipa",
+                    "size": 14394317,
+                    "buildVersion": "1.9.41",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.40",
+                    "date": "2026-11-20T16:32:01Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1.9.40 正式版更新内容：\n\n- 修正部分华为麒麟机型无法播放影片的问题\n- 增加平板支援横向使用\n- 增加字号大小设定，可跟随系统或手动选择五种大小\n- 增加「APP切换列表画面模糊」设定开关\n- 修复拖动进度后播放器卡住或从头播放的问题\n- 修复iOS Face ID 被要求2次的问题\n- 其他优化和问题修复\n\n⚠️ Android 版系统要求 Android 12+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装\n\n---\n\n### 原文\n\n1.9.40 正式版更新內容：\n\n- 修正部分華為麒麟機型無法播放影片的問題\n- 增加平板支援橫向使用\n- 增加字號大小設定，可跟隨系統或手動選擇五種大小\n- 增加「APP切換列表畫面模糊」設定開關\n- 修復拖動進度後播放器卡住或從頭播放的問題\n- 修復iOS Face ID 被要求2次的問題\n- 其他優化和問題修復\n\n⚠️ Android 版系統要求 Android 12+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.40/JavDB_1.9.40.ipa",
+                    "size": 14387781,
+                    "buildVersion": "1.9.40",
+                    "minOSVersion": "15.0"
+                },
+                {
+                    "version": "1.9.39",
+                    "date": "2026-11-18T07:46:34Z",
+                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1.9.39 正式版更新内容：\n\n- 通知：在「我的」里查看站内通知，有新消息时会显示小红点\n- 我的回馈：可以查看自己提交过的回馈，和客服来回对话，回复里也能附图片\n- 高级搜索：可以按类别、日期、评分、演员、片商、类别标签等条件组合搜索\n- 手气不错：首页新增入口，随机推荐影片，可以一键换一组\n- 改版「看短评」板块\n- 平板介面初步适配\n- Android 新增画中画（设定中开启，预设关闭）\n- 影片列表新增「今日首种」「昨日首种」标签\n- 磁链列表新增 ED2K 连结\n- 切到后台时，最近任务里的 App 画面会被模糊，保护隐私\n- 设置里新增「高刷新率」（仅安卓）和「萤幕常亮」开关，预设都开启\n- 重构离线下载：支援断点续传，下载完直接储存成 MP4\n- 最佳化注册帐号流程\n- 新增简体中文介面：可在「设置 → 多语言」选择「简体中文」。\n- 新增「预测性返回」开关（Android 14 以上）：位于「设置」。\n- 首页「我的关注」：预设标签可删除，删光后可一键加回常用标签\n- 播放器左右滑动调整进度更精准：小幅滑动微调，大幅滑动快速跳转\n- 回馈输入框支援换行\n- 未付款订单新增「补充信息给客服」：可按客服留言补充文字或截图。\n- 修正安卓连续快速滑动返回后，之后每次返回都会一次退两页的问题。\n- 修正 Android 15 使用三键导览时，画面底部被系统导览列遮住、按钮无法点击的问题。\n- 修正 Android 返回手势导致画面无法点击的问题\n- 修正深色模式下，进入或返回页面时画面闪白的问题\n- 修正影片详情页底部磁链列表上拉不顺的问题\n- 其他最佳化和 BUG 修复\n\n\n⚠️ Android 版系统要求： Android 12+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的侧载安装。\n\n---\n\n### 原文\n\n1.9.39 正式版更新內容：\n\n- 通知：在「我的」裡查看站內通知，有新消息時會顯示小紅點\n- 我的回饋：可以查看自己提交過的回饋，和客服來回對話，回覆裡也能附圖片\n- 高級搜索：可以按類別、日期、評分、演員、片商、類別標籤等條件組合搜索\n- 手氣不錯：首頁新增入口，隨機推薦影片，可以一鍵換一組\n- 改版「看短評」板塊\n- 平板介面初步適配\n- Android 新增畫中畫（設定中開啟，預設關閉）\n- 影片列表新增「今日首種」「昨日首種」標籤\n- 磁鏈列表新增 ED2K 連結\n- 切到後台時，最近任務裡的 App 畫面會被模糊，保護隱私\n- 設置裡新增「高刷新率」（僅安卓）和「螢幕常亮」開關，預設都開啟\n- 重構離線下載：支援斷點續傳，下載完直接儲存成 MP4\n- 最佳化註冊帳號流程\n- 新增簡體中文介面：可在「設置 → 多語言」選擇「簡體中文」。\n- 新增「預測性返回」開關（Android 14 以上）：位於「設置」。\n- 首頁「我的關注」：預設標籤可刪除，刪光後可一鍵加回常用標籤\n- 播放器左右滑動調整進度更精準：小幅滑動微調，大幅滑動快速跳轉\n- 回饋輸入框支援換行\n- 未付款訂單新增「補充信息給客服」：可按客服留言補充文字或截圖。\n- 修正安卓連續快速滑動返回後，之後每次返回都會一次退兩頁的問題。\n- 修正 Android 15 使用三鍵導覽時，畫面底部被系統導覽列遮住、按鈕無法點擊的問題。\n- 修正 Android 返回手勢導致畫面無法點擊的問題\n- 修正深色模式下，進入或返回頁面時畫面閃白的問題\n- 修正影片詳情頁底部磁鏈列表上拉不順的問題\n- 其他最佳化和 BUG 修復\n\n\n⚠️ Android 版系統要求： Android 12+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的側載安裝。",
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.39/JavDB_1.9.39.ipa",
+                    "size": 14291119,
+                    "buildVersion": "1.9.39",
+                    "minOSVersion": "15.0"
+                }
+            ],
+            "appPermissions": {
+                "entitlements": [],
+                "privacy": {}
+            },
+            "minOSVersion": "15.0",
+            "tintColor": "#E81C79"
+        },
         {
             "name": "HentaiPark",
             "realBundleID": "com.hentaipark.hentaiPark",
@@ -283,94 +380,6 @@
             },
             "minOSVersion": "16.0",
             "tintColor": "#34C759"
-        },
-        {
-            "name": "JavDB",
-            "realBundleID": "com.javdb6.com",
-            "bundleIdentifier": "com.javdb6.com",
-            "bundleID": "com.javdb6.com",
-            "developerName": "bdvajstudio",
-            "subtitle": "JavDB 官方客户端",
-            "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1. 图片线路切换与加载失败提示：网络设置新增「图片线路」切换选项（支持国际 CDN）\n2. 影评分享卡片支持使用原标题\n3. 「最近浏览」、「想看／看过」、收藏的演员／片商／系列／导演／番号、关注标签、离线下载全面支持多选与批量删除\n4. 影片详情页磁力列表新增「全部／磁力／ED2K」类型筛选与排序菜单（记住排序偏好）\n5. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\n2. 影評分享卡片支持使用原標題\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\n5. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
-            "icon": "https://uclort.github.io/IPA-Repo/icons/com.javdb6.com.png",
-            "iconURL": "https://uclort.github.io/IPA-Repo/icons/com.javdb6.com.png",
-            "version": "1.9.46",
-            "versionDate": "2026-12-22T11:09:02Z",
-            "versionDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1. 图片线路切换与加载失败提示：网络设置新增「图片线路」切换选项（支持国际 CDN）\n2. 影评分享卡片支持使用原标题\n3. 「最近浏览」、「想看／看过」、收藏的演员／片商／系列／导演／番号、关注标签、离线下载全面支持多选与批量删除\n4. 影片详情页磁力列表新增「全部／磁力／ED2K」类型筛选与排序菜单（记住排序偏好）\n5. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\n2. 影評分享卡片支持使用原標題\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\n5. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
-            "down": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.46/JavDB_1.9.46.ipa",
-            "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.46/JavDB_1.9.46.ipa",
-            "size": 14724142,
-            "versions": [
-                {
-                    "version": "1.9.46",
-                    "date": "2026-12-22T11:09:02Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1. 图片线路切换与加载失败提示：网络设置新增「图片线路」切换选项（支持国际 CDN）\n2. 影评分享卡片支持使用原标题\n3. 「最近浏览」、「想看／看过」、收藏的演员／片商／系列／导演／番号、关注标签、离线下载全面支持多选与批量删除\n4. 影片详情页磁力列表新增「全部／磁力／ED2K」类型筛选与排序菜单（记住排序偏好）\n5. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\n2. 影評分享卡片支持使用原標題\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\n5. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.46/JavDB_1.9.46.ipa",
-                    "size": 14724142,
-                    "buildVersion": "1.9.46",
-                    "minOSVersion": "15.0"
-                },
-                {
-                    "version": "1.9.44",
-                    "date": "2026-12-10T01:11:41Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1. 影片分享卡片：影片详情页右上选单可生成影片卡片，多款模板可选，一键保存到相册\n2. 短评卡片：各短评列表都能把短评生成卡片保存分享\n3. 清单详情页支援「批量移除」影片\n4. 近期浏览支援多选移除\n5. 磁链列表新增排序（日期、文件大小、文件数），会记住上次的选择\n6. 找磁链结果选单新增「使用Pikpak打开」\n7. 影片标题后的「[翻译]」回来了，可在「我的」设定里选择 Bing、Google 或百度翻译；长按标题可整段选取\n8. 启动公告可选「30 天内不再提醒」，首页新增「公告」按钮，更新提示中也能查看公告取得最新网址\n9. 关于页显示其他可用网址\n10. 看短评分页内容优化\n11. 其他优化和BUG修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的侧载安装。\n\n---\n\n### 原文\n\n1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\n3. 清單詳情頁支援「批量移除」影片\n4. 近期瀏覽支援多選移除\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\n6. 找磁鏈結果選單新增「使用Pikpak打開」\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\n9. 關於頁顯示其他可用網址\n10. 看短評分頁內容優化\n11. 其他優化和BUG修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.44/JavDB_1.9.44.ipa",
-                    "size": 14682731,
-                    "buildVersion": "1.9.44",
-                    "minOSVersion": "15.0"
-                },
-                {
-                    "version": "1.9.43",
-                    "date": "2026-12-01T05:10:57Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- 影片封面增加破解可播放标签\n- 「最新」页在「全部」和「有码」分类下，筛选列新增「LTX磁链」和「LTX可播放」\n- 类别筛选新增「可播放(破解)」\n- 修正 1.9.42 长按输入框时整个画面变空白、没办法贴上的问题。\n- 修正部分旧机型影片离线下载后合并失败、或合并后声音中断的问题（Android）。\n- 修正部分 Android 10 机型（如 Redmi 联发科机种）影片完全无法播放的问题。\n- 修正 iPhone 横向全萤幕播放时，底部控制列离边缘太远、进度条下方露出一条没变暗的画面的问题。\n- 其他优化和修正。\n\n⚠️ Android 版系统要求： Android 12+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装。\n\n---\n\n### 原文\n\n- 影片封面增加破解可播放標籤\n- 「最新」頁在「全部」和「有碼」分類下，篩選列新增「LTX磁鏈」和「LTX可播放」\n- 類別篩選新增「可播放(破解)」\n- 修正 1.9.42 長按輸入框時整個畫面變空白、沒辦法貼上的問題。\n- 修正部分舊機型影片離線下載後合併失敗、或合併後聲音中斷的問題（Android）。\n- 修正部分 Android 10 機型（如 Redmi 聯發科機種）影片完全無法播放的問題。\n- 修正 iPhone 橫向全螢幕播放時，底部控制列離邊緣太遠、進度條下方露出一條沒變暗的畫面的問題。\n- 其他優化和修正。\n\n⚠️ Android 版系統要求： Android 12+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝。",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.43/JavDB_1.9.43.ipa",
-                    "size": 14525898,
-                    "buildVersion": "1.9.43",
-                    "minOSVersion": "15.0"
-                },
-                {
-                    "version": "1.9.42",
-                    "date": "2026-11-29T01:54:45Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- 支持 Android 10 和 11\n- 「看短评」页恢复「上周热评」「上月热评」\n- 优化界面表现\n- 修复部分片源离线下载合并失败的问题。\n- 修复Android 指纹解锁问题。\n\n⚠️ Android 版系统要求 Android 10+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装\n\n---\n\n### 原文\n\n- 支持 Android 10 和 11\n- 「看短評」页恢复「上周热评」「上月热评」\n- 优化界面表现\n- 修复部分片源离线下载合并失败的问题。\n- 修复Android 指纹解锁问题。\n\n⚠️ Android 版系統要求 Android 10+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.42/JavDB_1.9.42.ipa",
-                    "size": 14526645,
-                    "buildVersion": "1.9.42",
-                    "minOSVersion": "15.0"
-                },
-                {
-                    "version": "1.9.41",
-                    "date": "2026-11-21T11:48:21Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n- 修正离线下载闪退问题\n- 离线影片支援系统分享\n- 汇出的影片档名改为「番号_下载完成日期」，方便辨认与整理\n\n⚠️ Android 版系统要求 Android 12+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装\n\n---\n\n### 原文\n\n- 修正離線下載閃退問題\n- 離線影片支援系統分享\n- 匯出的影片檔名改為「番號_下載完成日期」，方便辨認與整理\n\n⚠️ Android 版系統要求 Android 12+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.41/JavDB_1.9.41.ipa",
-                    "size": 14394317,
-                    "buildVersion": "1.9.41",
-                    "minOSVersion": "15.0"
-                },
-                {
-                    "version": "1.9.40",
-                    "date": "2026-11-20T16:32:01Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1.9.40 正式版更新内容：\n\n- 修正部分华为麒麟机型无法播放影片的问题\n- 增加平板支援横向使用\n- 增加字号大小设定，可跟随系统或手动选择五种大小\n- 增加「APP切换列表画面模糊」设定开关\n- 修复拖动进度后播放器卡住或从头播放的问题\n- 修复iOS Face ID 被要求2次的问题\n- 其他优化和问题修复\n\n⚠️ Android 版系统要求 Android 12+\n⚠️ iOS 版系统要求 iOS 15+, 请使用如 sideloadly 和 altstore 工具的侧载安装\n\n---\n\n### 原文\n\n1.9.40 正式版更新內容：\n\n- 修正部分華為麒麟機型無法播放影片的問題\n- 增加平板支援橫向使用\n- 增加字號大小設定，可跟隨系統或手動選擇五種大小\n- 增加「APP切換列表畫面模糊」設定開關\n- 修復拖動進度後播放器卡住或從頭播放的問題\n- 修復iOS Face ID 被要求2次的問題\n- 其他優化和問題修復\n\n⚠️ Android 版系統要求 Android 12+\n⚠️ iOS 版系統要求 iOS 15+, 請使用如 sideloadly 和 altstore 工具的側載安裝",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.40/JavDB_1.9.40.ipa",
-                    "size": 14387781,
-                    "buildVersion": "1.9.40",
-                    "minOSVersion": "15.0"
-                },
-                {
-                    "version": "1.9.39",
-                    "date": "2026-11-18T07:46:34Z",
-                    "localizedDescription": "### 更新内容（OpenCC 繁转简，仅供参考）\n\n1.9.39 正式版更新内容：\n\n- 通知：在「我的」里查看站内通知，有新消息时会显示小红点\n- 我的回馈：可以查看自己提交过的回馈，和客服来回对话，回复里也能附图片\n- 高级搜索：可以按类别、日期、评分、演员、片商、类别标签等条件组合搜索\n- 手气不错：首页新增入口，随机推荐影片，可以一键换一组\n- 改版「看短评」板块\n- 平板介面初步适配\n- Android 新增画中画（设定中开启，预设关闭）\n- 影片列表新增「今日首种」「昨日首种」标签\n- 磁链列表新增 ED2K 连结\n- 切到后台时，最近任务里的 App 画面会被模糊，保护隐私\n- 设置里新增「高刷新率」（仅安卓）和「萤幕常亮」开关，预设都开启\n- 重构离线下载：支援断点续传，下载完直接储存成 MP4\n- 最佳化注册帐号流程\n- 新增简体中文介面：可在「设置 → 多语言」选择「简体中文」。\n- 新增「预测性返回」开关（Android 14 以上）：位于「设置」。\n- 首页「我的关注」：预设标签可删除，删光后可一键加回常用标签\n- 播放器左右滑动调整进度更精准：小幅滑动微调，大幅滑动快速跳转\n- 回馈输入框支援换行\n- 未付款订单新增「补充信息给客服」：可按客服留言补充文字或截图。\n- 修正安卓连续快速滑动返回后，之后每次返回都会一次退两页的问题。\n- 修正 Android 15 使用三键导览时，画面底部被系统导览列遮住、按钮无法点击的问题。\n- 修正 Android 返回手势导致画面无法点击的问题\n- 修正深色模式下，进入或返回页面时画面闪白的问题\n- 修正影片详情页底部磁链列表上拉不顺的问题\n- 其他最佳化和 BUG 修复\n\n\n⚠️ Android 版系统要求： Android 12+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的侧载安装。\n\n---\n\n### 原文\n\n1.9.39 正式版更新內容：\n\n- 通知：在「我的」裡查看站內通知，有新消息時會顯示小紅點\n- 我的回饋：可以查看自己提交過的回饋，和客服來回對話，回覆裡也能附圖片\n- 高級搜索：可以按類別、日期、評分、演員、片商、類別標籤等條件組合搜索\n- 手氣不錯：首頁新增入口，隨機推薦影片，可以一鍵換一組\n- 改版「看短評」板塊\n- 平板介面初步適配\n- Android 新增畫中畫（設定中開啟，預設關閉）\n- 影片列表新增「今日首種」「昨日首種」標籤\n- 磁鏈列表新增 ED2K 連結\n- 切到後台時，最近任務裡的 App 畫面會被模糊，保護隱私\n- 設置裡新增「高刷新率」（僅安卓）和「螢幕常亮」開關，預設都開啟\n- 重構離線下載：支援斷點續傳，下載完直接儲存成 MP4\n- 最佳化註冊帳號流程\n- 新增簡體中文介面：可在「設置 → 多語言」選擇「簡體中文」。\n- 新增「預測性返回」開關（Android 14 以上）：位於「設置」。\n- 首頁「我的關注」：預設標籤可刪除，刪光後可一鍵加回常用標籤\n- 播放器左右滑動調整進度更精準：小幅滑動微調，大幅滑動快速跳轉\n- 回饋輸入框支援換行\n- 未付款訂單新增「補充信息給客服」：可按客服留言補充文字或截圖。\n- 修正安卓連續快速滑動返回後，之後每次返回都會一次退兩頁的問題。\n- 修正 Android 15 使用三鍵導覽時，畫面底部被系統導覽列遮住、按鈕無法點擊的問題。\n- 修正 Android 返回手勢導致畫面無法點擊的問題\n- 修正深色模式下，進入或返回頁面時畫面閃白的問題\n- 修正影片詳情頁底部磁鏈列表上拉不順的問題\n- 其他最佳化和 BUG 修復\n\n\n⚠️ Android 版系統要求： Android 12+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的側載安裝。",
-                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.39/JavDB_1.9.39.ipa",
-                    "size": 14291119,
-                    "buildVersion": "1.9.39",
-                    "minOSVersion": "15.0"
-                }
-            ],
-            "appPermissions": {
-                "entitlements": [],
-                "privacy": {}
-            },
-            "minOSVersion": "15.0",
-            "tintColor": "#E81C79"
         },
         {
             "name": "Aidoku",

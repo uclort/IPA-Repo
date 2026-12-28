@@ -4,6 +4,23 @@
             "repo": "bdvajstudio/javdb",
             "versions": [
                 {
+                    "version": "1.9.47",
+                    "buildVersion": "1.9.47",
+                    "date": "2026-12-28T07:55:11Z",
+                    "localizedDescription": "- TOP250 榜單新增「VR」和「LTX破解」兩個分類\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\n- 短評互動體驗優化：\n  - 支持直接點擊短評中的番號跳轉搜索\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\n- 支付與訂單體驗優化\n- 其他性能和內存佔用優化以及 BUG 修復\n\n⚠️ Android 版系統要求： Android 10+\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。",
+                    "translatedDescription": "- TOP250 榜单新增「VR」和「LTX破解」两个分类\n- 影片列表新增「含LTX磁链」标识，方便快速识别带 LTX 破解磁链的影片\n- 新增磁链提交功能，并在「我的」中新增「我的磁链提交」查看审核记录\n- 影片详情页增加「想看破解版」按钮 和「我的-求LTX破解」页面，可收到LTX资源上线红点通知。\n- 短评互动体验优化：\n  - 支持直接点击短评中的番号跳转搜索\n  - 支持点击短评中的磁链、ED2K 链接，弹出操作菜单快捷复制或打开\n- 详情页、清单、收藏、看过 / 想看等多个页面顶部栏补充快捷搜索入口\n- 支付与订单体验优化\n- 其他性能和内存占用优化以及 BUG 修复\n\n⚠️ Android 版系统要求： Android 10+\n⚠️ iOS 版系统要求: iOS 15+, 请使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的侧载安装。",
+                    "translationMode": "traditional",
+                    "translationEngine": "OpenCC",
+                    "translationChecked": true,
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/JavDB_1.9.47/JavDB_1.9.47.ipa",
+                    "size": 14786667,
+                    "minOSVersion": "15.0",
+                    "prerelease": false,
+                    "releaseTag": "JavDB_1.9.47",
+                    "sourceTag": "v1.9.47",
+                    "sourceURL": "https://github.com/bdvajstudio/javdb/releases/tag/v1.9.47"
+                },
+                {
                     "version": "1.9.46",
                     "buildVersion": "1.9.46",
                     "date": "2026-12-22T11:09:02Z",
@@ -121,7 +138,7 @@
             "defaultDeveloper": "bdvajstudio",
             "defaultDescription": "javdb official app",
             "iconFile": "icons/com.javdb6.com.png",
-            "lastUpdatedAt": "2026-12-22T11:09:02Z"
+            "lastUpdatedAt": "2026-12-28T15:53:12Z"
         },
         "aidoku/aidoku": {
             "repo": "Aidoku/Aidoku",
