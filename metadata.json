@@ -315,6 +315,40 @@
             "repo": "twobirdsfly/Hentai-Park",
             "versions": [
                 {
+                    "version": "0.19.1",
+                    "buildVersion": "106",
+                    "date": "2026-12-29T12:39:21Z",
+                    "localizedDescription": "## 中文\n\n### 改进\n\n- Web 验证窗口会提示页面是否就绪，并区分需要登录、访问被拒绝和请求过于频繁等情况。连接短暂中断后，窗口会尝试恢复画面。\n- Web 会给加载较慢的验证页面更多时间。完成验证后，可在原页面重试受阻的读取，搜索时保留其他结果和翻页位置。\n- Web 连续浏览同一站点时会减少重复加载。站点要求稍后再试时，应用会在等待期间减少重复请求。\n\n### 修复\n\n- 修复了 Web 同时加载多个页面或翻页时，部分站点的会话可能意外失效的问题。\n- 修复了 Web 加载封面时可能清除同一站点其他页面登录状态的问题。\n- 修复了 Web 可能将含有隐藏验证组件的正常页面误判为需要验证的问题。\n\n## English\n\n### Improvements\n\n- The Web verification window now tells you when a page is ready and distinguishes sign-in requests, access denials and rate limits. It also tries to restore the view after a brief disconnection.\n- Web gives slow verification pages more time to load. After verification, you can retry the interrupted request without losing other search results or your place in the list.\n- Web reloads fewer pages as you browse a site and reduces repeat requests when the site asks you to wait.\n\n### Fixes\n\n- Fixed an issue that could cause Web to lose a site session when loading several pages at once or moving to the next page.\n- Fixed an issue where loading cover images on Web could sign you out of other pages on the same site.\n- Fixed an issue where Web could prompt for verification on a normal page with a hidden verification widget.",
+                    "translatedDescription": "",
+                    "translationMode": "skip",
+                    "translationEngine": "",
+                    "translationChecked": true,
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.19.1/HentaiPark_0.19.1.ipa",
+                    "size": 22183600,
+                    "minOSVersion": "15.0",
+                    "prerelease": false,
+                    "releaseTag": "HentaiPark_0.19.1",
+                    "sourceTag": "v0.19.1",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.19.1"
+                },
+                {
+                    "version": "0.19.0",
+                    "buildVersion": "105",
+                    "date": "2026-12-29T10:22:43Z",
+                    "localizedDescription": "## 中文\n\n### 新功能\n\n- Web 启动时可自动更新随镜像提供的内置插件。需要新增权限的更新会留待审阅，手动回滚的版本和自行安装的插件会保留。\n- Apple 端的酒馆会话会自动保存输入中的草稿。无痕模式和临时会话不保存草稿。\n\n### 改进\n\n- 收藏操作更清楚地区分本地书架和原站账号。向原站提交收藏、点赞或评分前，可核对站点、作品和当前账号。\n- Android 改进了窄屏和大字体下的导航、书架与下载页面。Apple 端优化了分栏浏览、图片预览和视频播放控制。\n- Windows 和 Linux 改进了音视频定位、续播和系统媒体控制。长时间播放、暂停和切换曲目时会保存进度。\n- Web 搜索栏在窄屏上更方便操作。列表会等封面接近屏幕时再申请加载，封面授权过期后可重新获取。\n\n### 修复\n\n- 跨站迁移进度时，只匹配两站都能唯一确定的完整章节标题，避免混淆同章的上、下篇。目录不完整或有进度无法匹配时会保留原收藏。\n- 修复了反复导入备份可能导致较新进度回退、第一页阅读状态丢失或部分章节进度遗漏的问题。\n- 修复了下载过程中追加的章节可能被跳过、暂停的任务被误报为存储错误，以及 Web 重新下载章节后无法再次删除的问题。\n- 修复了 Web 部分视频拖动进度后播放异常的问题，粘贴站点 Cookie 时也能识别末尾或连续出现的分号。\n- 修复了 Android 7 阅读器的兼容性问题，以及音声进度保存失败后可能无法重试的问题。\n\n### 插件更新\n\n- 绅士漫画 0.0.12 修复了部分章节图片无法加载的问题。每日大赛 0.0.20 改进了线路切换和页面重试。\n- E-Hentai 0.0.29 和 Gelbooru 0.0.14 更准确地提示临时访问限制和请求过于频繁的情况。\n- Hanime1 0.0.17 修正了月份筛选，JavDB 0.0.7 修复了评分与投票人数混在一起的问题。\n- Gamcore 0.0.6 在搜索受限时可改用标题查找。TubeSafari 0.0.13 改进了站点要求重新加载时的处理。\n\n## English\n\n### New\n\n- Web can now update bundled plugins at startup. Updates that need new permissions wait for review. Manually rolled-back versions and independently installed plugins stay in place.\n- Tavern chats on Apple devices save drafts as you type. Incognito and temporary sessions keep drafts out of storage.\n\n### Improvements\n\n- Favorite actions distinguish your local library from your account on the site. Check the site, work and current account before submitting a favorite, like or rating.\n- Android navigation, library and download screens work better on narrow displays and with large text. Apple devices get improved split views, image previews and video controls.\n- Windows and Linux improve seeking, resume playback and system media controls. Progress is saved during long sessions, on pause and when switching tracks.\n- Web search is easier to use on narrow screens. Lists wait until covers approach the screen to request access and can renew expired access.\n\n### Fixes\n\n- Moving progress between sites now requires a unique full chapter title on both sites, keeping chapters with the same number but different parts separate. The original favorite stays in place if the chapter list is incomplete or any progress cannot be matched.\n- Fixed cases where importing a backup repeatedly could overwrite newer progress, lose reading status on the first page or skip progress for some chapters.\n- Fixed downloads skipping chapters added mid-download and reporting paused tasks as storage errors. On Web, chapters can be deleted again after downloading them a second time.\n- Fixed playback after seeking in some Web videos. Web also accepts pasted site cookies with trailing or consecutive semicolons.\n- Fixed a reader compatibility issue on Android 7 and a problem that could prevent the Android audio player from retrying a failed progress save.\n\n### Plugin updates\n\n- WNACG 0.0.12 fixes missing images in some chapters. MRDS 0.0.20 improves server switching and page retries.\n- E-Hentai 0.0.29 and Gelbooru 0.0.14 give clearer messages for temporary access restrictions and rate limits.\n- Hanime1 0.0.17 corrects the month filter. JavDB 0.0.7 separates ratings from vote counts.\n- Gamcore 0.0.6 can search by title when site search is restricted. TubeSafari 0.0.13 improves handling of pages that require a reload.",
+                    "translatedDescription": "",
+                    "translationMode": "skip",
+                    "translationEngine": "",
+                    "translationChecked": true,
+                    "downloadURL": "https://github.com/uclort/IPA-Repo/releases/download/HentaiPark_0.19.0/HentaiPark_0.19.0.ipa",
+                    "size": 22183602,
+                    "minOSVersion": "15.0",
+                    "prerelease": false,
+                    "releaseTag": "HentaiPark_0.19.0",
+                    "sourceTag": "v0.19.0",
+                    "sourceURL": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.19.0"
+                },
+                {
                     "version": "0.18.6",
                     "buildVersion": "104",
                     "date": "2026-12-27T19:14:19Z",
@@ -654,7 +688,7 @@
             "defaultDeveloper": "twobirdsfly",
             "defaultDescription": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
             "iconFile": "icons/com.hentaipark.hentaiPark.png",
-            "lastUpdatedAt": "2026-12-27T21:58:41Z"
+            "lastUpdatedAt": "2026-12-29T14:44:20Z"
         },
         "uclort/mori": {
             "repo": "uclort/Mori",
